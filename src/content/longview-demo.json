@@ -4,7 +4,7 @@
   "engine": {
     "name": "longview",
     "version": "0.1.0",
-    "code_revision": "ea2dcb2"
+    "code_revision": "6101efe"
   },
   "issuer": {
     "name": "Microsoft Corporation",
@@ -20,8 +20,8 @@
   "reference_price": {
     "value": 450.0,
     "currency": "USD",
-    "date": null,
-    "date_status": "unconfirmed"
+    "date": "2026-10-30",
+    "date_status": "confirmed"
   },
   "shares": {
     "value": 7446000000,
