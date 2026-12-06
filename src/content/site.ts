@@ -86,7 +86,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: "Product",
     description: "Product management portfolio: PM, AI PM and product strategy",
     kind: "go",
-    activeFor: ["/work/caretrak/", "/tools/workflow-roi/"],
+    activeFor: ["/work/caretrak/", "/tools/workflow-roi/", "/tools/longview/"],
   },
   { href: "/work/", label: "Work", description: "All work: five tracks", kind: "go" },
   { href: "/about/", label: "About", description: "Public finance, healthcare SaaS and CMU", kind: "go" },
@@ -101,6 +101,7 @@ const PORTFOLIO_COMMANDS: readonly NavItem[] = [
   { href: "/work/consulting/wabtec-mining/", label: "Wabtec mining strategy case study", description: "Kearney engagement: cost model, trade data, scoring", kind: "case" },
   { href: "/#map", label: "Strategy map", description: "How the work connects, as a live graph", kind: "go" },
   { href: "/tools/workflow-roi/", label: "ROI calculator", description: "Estimate the monthly value of a workflow change", kind: "tool" },
+  { href: "/tools/longview/", label: "Longview research demo", description: "What Microsoft's reference price assumes, with SEC evidence", kind: "tool" },
 ];
 
 /** Advising sub-pages: in the command menu, but kept out of the top-level navigation. */

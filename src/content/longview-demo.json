@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "kind": "longview-public-demo",
+  "engine": {
+    "name": "longview",
+    "version": "0.1.0",
+    "code_revision": "ea2dcb2"
+  },
+  "issuer": {
+    "name": "Microsoft Corporation",
+    "ticker": "MSFT",
+    "cik": "0000789019"
+  },
+  "dates": {
+    "evidence_cutoff": "2026-11-01",
+    "trailing_period_start": "2025-10-01",
+    "trailing_period_end": "2026-09-30",
+    "latest_filing": "2026-10-28"
+  },
+  "reference_price": {
+    "value": 450.0,
+    "currency": "USD",
+    "date": null,
+    "date_status": "unconfirmed"
+  },
+  "shares": {
+    "value": 7446000000,
+    "basis": "diluted_weighted_average_latest_quarter",
+    "as_of": "2026-09-30",
+    "citation_id": "shares-diluted-2026-09-30"
+  },
+  "cash_bridge": {
+    "unit": "USD",
+    "period_start": "2025-10-01",
+    "period_end": "2026-09-30",
+    "lines": [
+      {
+        "id": "operating_cash",
+        "label": "Operating cash flow",
+        "trailing": 195878000000,
+        "components": [
+          {
+            "role": "fiscal_year",
+            "value": 182935000000,
+            "citation_id": "ocf-fy-2026-06-30"
+          },
+          {
+            "role": "current_ytd",
+            "value": 58000000000,
+            "citation_id": "ocf-ytd-2026-09-30"
+          },
+          {
+            "role": "prior_ytd",
+            "value": 45057000000,
+            "citation_id": "ocf-prior-ytd-2025-09-30"
+          }
+        ]
+      },
+      {
+        "id": "capex",
+        "label": "Cash capital expenditure",
+        "trailing": 135921000000,
+        "components": [
+          {
+            "role": "fiscal_year",
+            "value": 115948000000,
+            "citation_id": "capex-fy-2026-06-30"
+          },
+          {
+            "role": "current_ytd",
+            "value": 39367000000,
+            "citation_id": "capex-ytd-2026-09-30"
+          },
+          {
+            "role": "prior_ytd",
+            "value": 19394000000,
+            "citation_id": "capex-prior-ytd-2025-09-30"
+          }
+        ]
+      },
+      {
+        "id": "stock_comp",
+        "label": "Stock-based compensation",
+        "trailing": 12556000000,
+        "components": [
+          {
+            "role": "fiscal_year",
+            "value": 12405000000,
+            "citation_id": "sbc-fy-2026-06-30"
+          },
+          {
+            "role": "current_ytd",
+            "value": 3134000000,
+            "citation_id": "sbc-ytd-2026-09-30"
+          },
+          {
+            "role": "prior_ytd",
+            "value": 2983000000,
+            "citation_id": "sbc-prior-ytd-2025-09-30"
+          }
+        ]
+      },
+      {
+        "id": "lease_principal",
+        "label": "Finance-lease principal repayments",
+        "trailing": 3462000000,
+        "components": [
+          {
+            "role": "fiscal_year",
+            "value": 3101000000,
+            "citation_id": "lease-fy-2026-06-30"
+          },
+          {
+            "role": "current_ytd",
+            "value": 1000000000,
+            "citation_id": "lease-ytd-2026-09-30"
+          },
+          {
+            "role": "prior_ytd",
+            "value": 639000000,
+            "citation_id": "lease-prior-ytd-2025-09-30"
+          }
+        ]
+      }
+    ],
+    "raw_proxy": 59957000000,
+    "adjusted_proxy": 43939000000,
+    "selected_proxy": "adjusted_proxy"
+  },
+  "default_preset": "reference",
+  "presets": [
+    {
+      "id": "reference",
+      "label": "Reference",
+      "discount_rate": 0.09,
+      "terminal_growth": 0.03,
+      "explicit_years": 10,
+      "implied_growth": 0.22675967165559996,
+      "scenarios": [
+        {
+          "id": "downside",
+          "label": "Downside",
+          "growth": 0.1,
+          "value_per_share": 173.0589946342721,
+          "terminal_value_share": 0.6413288941581078,
+          "valuation_gap": -0.6154244563682842
+        },
+        {
+          "id": "base",
+          "label": "Base",
+          "growth": 0.18,
+          "value_per_share": 317.6393679861215,
+          "terminal_value_share": 0.7050726710345793,
+          "valuation_gap": -0.2941347378086189
+        },
+        {
+          "id": "upside",
+          "label": "Upside",
+          "growth": 0.26,
+          "value_per_share": 574.1681103521342,
+          "terminal_value_share": 0.7516480152373181,
+          "valuation_gap": 0.27592913411585385
+        }
+      ]
+    },
+    {
+      "id": "lower-discount",
+      "label": "Lower discount rate",
+      "discount_rate": 0.08,
+      "terminal_growth": 0.03,
+      "explicit_years": 10,
+      "implied_growth": 0.19743623056274373,
+      "scenarios": [
+        {
+          "id": "downside",
+          "label": "Downside",
+          "growth": 0.1,
+          "value_per_share": 211.4110826498291,
+          "terminal_value_share": 0.6908056860275325,
+          "valuation_gap": -0.5301975941114909
+        },
+        {
+          "id": "base",
+          "label": "Base",
+          "growth": 0.18,
+          "value_per_share": 393.8732139914645,
+          "terminal_value_share": 0.7482046939269461,
+          "valuation_gap": -0.12472619113007888
+        },
+        {
+          "id": "upside",
+          "label": "Upside",
+          "growth": 0.26,
+          "value_per_share": 719.5517378725231,
+          "terminal_value_share": 0.7892238973436126,
+          "valuation_gap": 0.5990038619389402
+        }
+      ]
+    },
+    {
+      "id": "higher-discount",
+      "label": "Higher discount rate",
+      "discount_rate": 0.1,
+      "terminal_growth": 0.03,
+      "explicit_years": 10,
+      "implied_growth": 0.25338866519450676,
+      "scenarios": [
+        {
+          "id": "downside",
+          "label": "Downside",
+          "growth": 0.1,
+          "value_per_share": 145.83951114692454,
+          "terminal_value_share": 0.5953757225433527,
+          "valuation_gap": -0.6759121974512787
+        },
+        {
+          "id": "base",
+          "label": "Base",
+          "growth": 0.18,
+          "value_per_share": 263.80573972094055,
+          "terminal_value_share": 0.6641639555013145,
+          "valuation_gap": -0.4137650228423543
+        },
+        {
+          "id": "upside",
+          "label": "Upside",
+          "growth": 0.26,
+          "value_per_share": 471.8617168163496,
+          "terminal_value_share": 0.7155338395690775,
+          "valuation_gap": 0.04858159292522135
+        }
+      ]
+    },
+    {
+      "id": "lower-terminal",
+      "label": "Lower terminal growth",
+      "discount_rate": 0.09,
+      "terminal_growth": 0.02,
+      "explicit_years": 10,
+      "implied_growth": 0.24295163645001594,
+      "scenarios": [
+        {
+          "id": "downside",
+          "label": "Downside",
+          "growth": 0.1,
+          "value_per_share": 156.27998913057257,
+          "terminal_value_share": 0.6028201606189025,
+          "valuation_gap": -0.6527111352653943
+        },
+        {
+          "id": "base",
+          "label": "Base",
+          "growth": 0.18,
+          "value_per_share": 283.7815132015495,
+          "terminal_value_share": 0.6698850135883351,
+          "valuation_gap": -0.3693744151076678
+        },
+        {
+          "id": "upside",
+          "label": "Upside",
+          "growth": 0.26,
+          "value_per_share": 508.9234738182883,
+          "terminal_value_share": 0.7198089749652516,
+          "valuation_gap": 0.13094105292952962
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "id": "ocf-fy-2026-06-30",
+      "label": "Operating cash flow",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "section": "Cash flows statements",
+      "row_label": "Net cash from operations",
+      "period_start": "2025-07-01",
+      "period_end": "2026-06-30",
+      "value": 182935000000,
+      "unit": "USD",
+      "form": "10-K",
+      "accession": "0001193125-26-323660",
+      "filed": "2026-07-29",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/"
+    },
+    {
+      "id": "ocf-ytd-2026-09-30",
+      "label": "Operating cash flow",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "section": "Cash flows statements",
+      "row_label": "Net cash from operations",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "value": 58000000000,
+      "unit": "USD",
+      "form": "10-Q",
+      "accession": "0001193125-26-436133",
+      "filed": "2026-10-28",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/"
+    },
+    {
+      "id": "ocf-prior-ytd-2025-09-30",
+      "label": "Operating cash flow",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "section": "Cash flows statements",
+      "row_label": "Net cash from operations",
+      "period_start": "2025-07-01",
+      "period_end": "2025-09-30",
+      "value": 45057000000,
+      "unit": "USD",
+      "form": "10-Q",
+      "accession": "0001193125-26-436133",
+      "filed": "2026-10-28",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/"
+    },
+    {
+      "id": "capex-fy-2026-06-30",
+      "label": "Cash capital expenditure",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "section": "Cash flows statements (investing)",
+      "row_label": "Additions to property and equipment",
+      "period_start": "2025-07-01",
+      "period_end": "2026-06-30",
+      "value": 115948000000,
+      "unit": "USD",
+      "form": "10-K",
+      "accession": "0001193125-26-323660",
+      "filed": "2026-07-29",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/"
+    },
+    {
+      "id": "capex-ytd-2026-09-30",
+      "label": "Cash capital expenditure",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "section": "Cash flows statements (investing)",
+      "row_label": "Additions to property and equipment",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "value": 39367000000,
+      "unit": "USD",
+      "form": "10-Q",
+      "accession": "0001193125-26-436133",
+      "filed": "2026-10-28",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/"
+    },
+    {
+      "id": "capex-prior-ytd-2025-09-30",
+      "label": "Cash capital expenditure",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "section": "Cash flows statements (investing)",
+      "row_label": "Additions to property and equipment",
+      "period_start": "2025-07-01",
+      "period_end": "2025-09-30",
+      "value": 19394000000,
+      "unit": "USD",
+      "form": "10-Q",
+      "accession": "0001193125-26-436133",
+      "filed": "2026-10-28",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/"
+    },
+    {
+      "id": "sbc-fy-2026-06-30",
+      "label": "Stock-based compensation",
+      "concept": "us-gaap:ShareBasedCompensation",
+      "section": "Cash flows statements (adjustments to reconcile net income)",
+      "row_label": "Stock-based compensation expense",
+      "period_start": "2025-07-01",
+      "period_end": "2026-06-30",
+      "value": 12405000000,
+      "unit": "USD",
+      "form": "10-K",
+      "accession": "0001193125-26-323660",
+      "filed": "2026-07-29",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/"
+    },
+    {
+      "id": "sbc-ytd-2026-09-30",
+      "label": "Stock-based compensation",
+      "concept": "us-gaap:ShareBasedCompensation",
+      "section": "Cash flows statements (adjustments to reconcile net income)",
+      "row_label": "Stock-based compensation expense",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "value": 3134000000,
+      "unit": "USD",
+      "form": "10-Q",
+      "accession": "0001193125-26-436133",
+      "filed": "2026-10-28",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/"
+    },
+    {
+      "id": "sbc-prior-ytd-2025-09-30",
+      "label": "Stock-based compensation",
+      "concept": "us-gaap:ShareBasedCompensation",
+      "section": "Cash flows statements (adjustments to reconcile net income)",
+      "row_label": "Stock-based compensation expense",
+      "period_start": "2025-07-01",
+      "period_end": "2025-09-30",
+      "value": 2983000000,
+      "unit": "USD",
+      "form": "10-Q",
+      "accession": "0001193125-26-436133",
+      "filed": "2026-10-28",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/"
+    },
+    {
+      "id": "lease-fy-2026-06-30",
+      "label": "Finance-lease principal repayments",
+      "concept": "us-gaap:FinanceLeasePrincipalPayments",
+      "section": "Leases note: supplemental cash flow information related to leases",
+      "row_label": "Financing cash flows from finance leases",
+      "period_start": "2025-07-01",
+      "period_end": "2026-06-30",
+      "value": 3101000000,
+      "unit": "USD",
+      "form": "10-K",
+      "accession": "0001193125-26-323660",
+      "filed": "2026-07-29",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/"
+    },
+    {
+      "id": "lease-ytd-2026-09-30",
+      "label": "Finance-lease principal repayments",
+      "concept": "us-gaap:FinanceLeasePrincipalPayments",
+      "section": "Leases note: supplemental cash flow information related to leases",
+      "row_label": "Financing cash flows from finance leases",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "value": 1000000000,
+      "unit": "USD",
+      "form": "10-Q",
+      "accession": "0001193125-26-436133",
+      "filed": "2026-10-28",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/"
+    },
+    {
+      "id": "lease-prior-ytd-2025-09-30",
+      "label": "Finance-lease principal repayments",
+      "concept": "us-gaap:FinanceLeasePrincipalPayments",
+      "section": "Leases note: supplemental cash flow information related to leases",
+      "row_label": "Financing cash flows from finance leases",
+      "period_start": "2025-07-01",
+      "period_end": "2025-09-30",
+      "value": 639000000,
+      "unit": "USD",
+      "form": "10-Q",
+      "accession": "0001193125-26-436133",
+      "filed": "2026-10-28",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/"
+    },
+    {
+      "id": "shares-diluted-2026-09-30",
+      "label": "Diluted weighted-average shares",
+      "concept": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
+      "section": "Income statements: weighted-average shares outstanding",
+      "row_label": "Diluted",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "value": 7446000000,
+      "unit": "shares",
+      "form": "10-Q",
+      "accession": "0001193125-26-436133",
+      "filed": "2026-10-28",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/"
+    }
+  ],
+  "portfolio": {
+    "synthetic": true,
+    "label": "Synthetic portfolio: invented holdings and returns",
+    "window": {
+      "start": "2021-11",
+      "end": "2026-10",
+      "observations": 60
+    },
+    "benchmark": "Synthetic 70/30 blend of the U.S. equity and bond funds",
+    "estimator": "Sample covariance of monthly returns, annualised; weights held constant",
+    "assets": [
+      {
+        "id": "SYN_US_EQ",
+        "description": "Synthetic broad U.S. equity fund"
+      },
+      {
+        "id": "SYN_INTL_EQ",
+        "description": "Synthetic international equity fund"
+      },
+      {
+        "id": "SYN_US_BOND",
+        "description": "Synthetic U.S. aggregate bond fund"
+      },
+      {
+        "id": "SYN_MEGACAP_TECH",
+        "description": "Synthetic single large-cap technology stock"
+      },
+      {
+        "id": "SYN_CASH",
+        "description": "Synthetic USD cash reserve"
+      }
+    ],
+    "actions": [
+      {
+        "id": "no-action",
+        "label": "Current mix (no action)",
+        "trades": [],
+        "status": "ok",
+        "weights": {
+          "SYN_US_EQ": 0.5,
+          "SYN_INTL_EQ": 0.15,
+          "SYN_US_BOND": 0.2,
+          "SYN_MEGACAP_TECH": 0.05,
+          "SYN_CASH": 0.1
+        },
+        "volatility": 0.11056430655383438,
+        "tracking_error": 0.014448345030314318,
+        "beta": 0.9741496031043198,
+        "max_drawdown": -0.0990838233147534,
+        "risk_contributions": {
+          "SYN_US_EQ": 0.6866332074071576,
+          "SYN_INTL_EQ": 0.18114019303950868,
+          "SYN_US_BOND": 0.03228542195572753,
+          "SYN_MEGACAP_TECH": 0.09988708028623525,
+          "SYN_CASH": 5.409731137082939e-05
+        },
+        "change_vs_no_action": {
+          "volatility": 0.0,
+          "tracking_error": 0.0,
+          "beta": 0.0,
+          "max_drawdown": 0.0
+        }
+      },
+      {
+        "id": "buy-funded-by-bonds",
+        "label": "Add 5 points of the tech stand-in, funded from bonds",
+        "trades": [
+          {
+            "buy": "SYN_MEGACAP_TECH",
+            "sell": "SYN_US_BOND",
+            "weight": 0.05
+          }
+        ],
+        "status": "ok",
+        "weights": {
+          "SYN_US_EQ": 0.5,
+          "SYN_INTL_EQ": 0.15,
+          "SYN_US_BOND": 0.15000000000000002,
+          "SYN_MEGACAP_TECH": 0.1,
+          "SYN_CASH": 0.1
+        },
+        "volatility": 0.12104670514336764,
+        "tracking_error": 0.022622821039847862,
+        "beta": 1.0579959781096229,
+        "max_drawdown": -0.10752378142942165,
+        "risk_contributions": {
+          "SYN_US_EQ": 0.624983085622278,
+          "SYN_INTL_EQ": 0.16349568867729888,
+          "SYN_US_BOND": 0.019969551149546814,
+          "SYN_MEGACAP_TECH": 0.19150216713469193,
+          "SYN_CASH": 4.95074161844023e-05
+        },
+        "change_vs_no_action": {
+          "volatility": 0.01048239858953326,
+          "tracking_error": 0.008174476009533544,
+          "beta": 0.08384637500530312,
+          "max_drawdown": -0.008439958114668245
+        }
+      }
+    ]
+  },
+  "methodology": [
+    {
+      "title": "Adjusted cash-flow proxy",
+      "body": "Trailing operating cash flow minus cash capital expenditure, stock-based compensation and finance-lease principal repayments. Trailing twelve months = last fiscal year + current year-to-date minus the same period a year earlier, used only when the periods are comparable."
+    },
+    {
+      "title": "Reverse DCF",
+      "body": "A two-stage discounted cash-flow model: the proxy grows at a constant rate for 10 years, then at the terminal rate forever. The price-implied growth is the 10-year rate at which that value equals the reference price times diluted shares."
+    },
+    {
+      "title": "Scenarios",
+      "body": "Downside, base and upside are hypothetical growth paths of 10%, 18% and 26% a year. They are not forecasts or probabilities, and no confidence interval is implied."
+    },
+    {
+      "title": "Dates",
+      "body": "Evidence is limited to filings dated on or before the evidence cutoff. The reference price's trading date is shown when confirmed."
+    },
+    {
+      "title": "Synthetic portfolio",
+      "body": "Portfolio figures use invented monthly returns. The technology holding is a synthetic stand-in, not Microsoft's return history, and the results say nothing about real performance."
+    }
+  ],
+  "limitations": [
+    "Screening model only: no cash, investment or debt bridge, and no segment forecasts.",
+    "Historical snapshot: not monitored and not a recommendation.",
+    "Portfolio risk is estimated from 60 months of synthetic data with a sample covariance."
+  ]
+}

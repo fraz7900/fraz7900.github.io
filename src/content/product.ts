@@ -273,6 +273,14 @@ export const PRODUCT_WORK: readonly ProductWork[] = [
     href: "/tools/workflow-roi/",
     cta: "Use the calculator",
   },
+  {
+    title: "Longview: filing-first equity research",
+    kind: "Research demo · Historical snapshot",
+    years: "2026",
+    summary: "A Microsoft snapshot I designed and built: what a reference price implies about cash-flow growth, with every figure traced to an SEC filing row, and a synthetic portfolio comparison.",
+    href: "/tools/longview/",
+    cta: "Explore the snapshot",
+  },
 ];
 
 export const PRODUCT_TOOLKIT = [

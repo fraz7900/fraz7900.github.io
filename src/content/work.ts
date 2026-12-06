@@ -103,6 +103,15 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     status: "tool",
     href: "/tools/workflow-roi/",
   },
+  {
+    track: "product-management",
+    title: "Longview research demo",
+    context: "Equity research tool · historical snapshot",
+    years: "2026",
+    summary: "A reverse-DCF view of Microsoft with SEC-row provenance and a synthetic portfolio comparison; the research engine behind it is still in development.",
+    status: "tool",
+    href: "/tools/longview/",
+  },
   // Public finance
   {
     track: "public-finance",
