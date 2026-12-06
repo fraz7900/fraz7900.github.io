@@ -5,6 +5,7 @@ const ROUTES = [
   { path: "/", title: /Fraz Ahmed/, heading: /^Fraz Ahmed$/ },
   { path: "/work/", title: /^Work · Fraz Ahmed$/, heading: /^Work$/ },
   { path: "/tools/workflow-roi/", title: /^Workflow ROI calculator · Fraz Ahmed$/, heading: /Workflow ROI calculator/ },
+  { path: "/tools/longview/", title: /^Longview research demo · Fraz Ahmed$/, heading: /^Longview$/ },
   { path: "/about/", title: /^About · Fraz Ahmed$/, heading: /Fraz Ahmed/ },
   { path: "/work/caretrak/", title: /^CareTrak case study · Fraz Ahmed$/, heading: /CareTrak/ },
   { path: "/work/pension-reform/", title: /^Pension reform case study · Fraz Ahmed$/, heading: /Pension reform/ },
