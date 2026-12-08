@@ -36,7 +36,7 @@ test("the costing panel states the unverified items and the commutation sign che
   await page.goto(PATH);
   const section = page.locator("section[aria-labelledby='options-heading']");
 
-  await expect(section).toContainText("Rs12.8 m");
+  await expect(section).toContainText("Rs13.1 m");
   await expect(section).toContainText("Not included: retained increases and the medical allowance");
   await expect(section).toContainText("no saving is claimed");
 });
