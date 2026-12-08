@@ -33,7 +33,19 @@ describe("exported demo data", () => {
 describe("parsePensionfiscDemo", () => {
   it("rejects empty and wrong-schema data", () => {
     expect(parsePensionfiscDemo({}).ok).toBe(false);
-    expect(parsePensionfiscDemo({ ...(demoData as object), schema: 2 }).ok).toBe(false);
+    expect(parsePensionfiscDemo({ ...(demoData as object), schema: 1 }).ok).toBe(false);
+    expect(parsePensionfiscDemo({ ...(demoData as object), schema: 3 }).ok).toBe(false);
+  });
+
+  it("rejects an unknown or missing increase method in either grid", () => {
+    for (const panel of ["options", "financing"] as const) {
+      const unknown = structuredClone(demoData) as unknown as Record<string, { grid: Record<string, unknown>[] }>;
+      unknown[panel].grid[0].increase_method = "quarterly";
+      expect(parsePensionfiscDemo(unknown).ok).toBe(false);
+      const missing = structuredClone(demoData) as unknown as Record<string, { grid: Record<string, unknown>[] }>;
+      delete missing[panel].grid[0].increase_method;
+      expect(parsePensionfiscDemo(missing).ok).toBe(false);
+    }
   });
 
   it("rejects a non-finite number", () => {

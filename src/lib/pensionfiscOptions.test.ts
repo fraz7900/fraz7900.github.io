@@ -19,7 +19,7 @@ describe("costStripDomain and stripRatio", () => {
   const domain = costStripDomain(panel.grid);
 
   it("spans the lowest and highest lifetime cost of all rows", () => {
-    expect(panel.grid).toHaveLength(144);
+    expect(panel.grid).toHaveLength(216);
     expect(domain.min).toBe(Math.min(...panel.grid.map((r) => r.pv_total)));
     expect(domain.max).toBe(Math.max(...panel.grid.map((r) => r.pv_total)));
     expect(domain.min).toBeLessThan(domain.max);

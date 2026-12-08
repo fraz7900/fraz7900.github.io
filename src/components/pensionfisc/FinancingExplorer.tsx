@@ -14,6 +14,7 @@ import {
   fiscalYearLabel, findScenario, formatPct, formatRsBn, niceCeiling, pathFromPoints, scaleSeries, yearAt,
   type FinancingPanel, type FinancingScenario, type FinancingSelection,
   ILLUSTRATIVE_NOTE,
+  type IncreaseMethod,
 } from "@/lib/pensionfisc";
 import {
   BAND_HIGH_GROWTH, BAND_LOW_GROWTH, FINANCING_MILESTONES, financingAnnouncement, financingReadout, gradedBandPaths, growthBand, isMilestone,
@@ -27,9 +28,10 @@ const RULES: readonly Choice<string>[] = [
   { value: "two_year_cpi", label: "Two-year average CPI", hint: "IMF-style rule" },
   { value: "scenario_80pct_three_year", label: "80% of three-year average CPI", hint: "scenario" },
 ];
-const METHODS: readonly Choice<boolean>[] = [
-  { value: false, label: "Increases add up", hint: "as the 2025 O.M. is written" },
-  { value: true, label: "Increases compound", hint: "upper bound" },
+const METHODS: readonly Choice<IncreaseMethod>[] = [
+  { value: "baseline", label: "Increases add up", hint: "no baseline review" },
+  { value: "baseline_review", label: "Add up, baseline reviewed every 3 years", hint: "an assumed reading of O.M. para (d)" },
+  { value: "compounding", label: "Increases compound", hint: "upper bound" },
 ];
 const CPI: readonly Choice<number>[] = [5, 7, 9].map((v) => ({ value: v, label: `${v}% a year` }));
 const GROWTH: readonly Choice<number>[] = [
@@ -112,7 +114,7 @@ export function FinancingExplorer({ panel }: { panel: FinancingPanel }) {
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div className="flex flex-col gap-5 lg:self-start">
         <ChoiceGroup legend="Indexation rule" choices={RULES} value={selection.indexation_rule} onChange={commit("indexation_rule")} onPreview={previewOf("indexation_rule")} />
-        <ChoiceGroup legend="How increases accumulate" choices={METHODS} value={selection.compounding} onChange={commit("compounding")} onPreview={previewOf("compounding")} />
+        <ChoiceGroup legend="How increases accumulate" choices={METHODS} value={selection.increase_method} onChange={commit("increase_method")} onPreview={previewOf("increase_method")} />
         <ChoiceGroup legend="CPI inflation after FY27" choices={CPI} value={selection.long_run_cpi_pct} onChange={commit("long_run_cpi_pct")} onPreview={previewOf("long_run_cpi_pct")} />
         <ChoiceGroup legend="Growth of the pension stock beyond indexation" choices={GROWTH} value={selection.stock_growth} onChange={commit("stock_growth")} onPreview={previewOf("stock_growth")} />
         <div className="rounded-xl border border-line bg-card p-4">
@@ -229,8 +231,8 @@ export function FinancingExplorer({ panel }: { panel: FinancingPanel }) {
           *Real value of a pension drawn in FY27 (1.00), after CPI. Starting point: Rs{panel.jump_off.pension_bill_pkr_bn.toLocaleString("en-US")} bn
           for pensions in the FY27 budget against Rs{panel.jump_off.net_revenue_pkr_bn.toLocaleString("en-US")} bn net revenue ({panel.jump_off.source}).
           Net revenue is held at a constant share of GDP, which grows with IMF projections to FY31 and at 4.5% real after. This is a
-          cash-flow scenario, not a forecast or a valuation; when increases add up without compounding, the result partly
-          reflects pensions losing real value.
+          cash-flow scenario, not a forecast or a valuation; when increases add up rather than compound, the result partly
+          reflects pensions losing real value, less so if the baseline is reviewed.
         </p>
       </div>
     </div>

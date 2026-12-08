@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import demoData from "../src/content/pensionfisc-demo.json";
-import { findScenario, fiscalYearLabel, parsePensionfiscDemo } from "../src/lib/pensionfisc";
+import { findScenario, fiscalYearLabel, parsePensionfiscDemo, type IncreaseMethod } from "../src/lib/pensionfisc";
 import { financingReadout, growthBand, transitionReadout } from "../src/lib/pensionfiscFinancing";
 
 const PATH = "/tools/pensionfisc/";
@@ -11,8 +11,8 @@ if (!parsed.ok) throw new Error(parsed.reason);
 const { financing, transition } = parsed.demo;
 
 /** Expected numbers come from the imported JSON through the same selectors the components use. */
-function financingAt(index: number, compounding = financing.defaults.compounding) {
-  const selection = { ...financing.defaults, compounding };
+function financingAt(index: number, increase_method: IncreaseMethod = financing.defaults.increase_method) {
+  const selection = { ...financing.defaults, increase_method };
   const scenario = findScenario(financing.grid, selection);
   if (!scenario) throw new Error("scenario missing from the grid");
   const readout = financingReadout(scenario, growthBand(financing.grid, selection), index);
@@ -132,7 +132,7 @@ test("financing: a pinned year survives a radio change and highlights its milest
 
   await financingSection.getByRole("radio", { name: /Increases compound/ }).check();
 
-  const compounded = financingAt(10, true);
+  const compounded = financingAt(10, "compounding");
   await expect(financingSection.locator("[data-scrub-rule='pinned']")).toHaveCount(1);
   await expect(financingSection).toContainText(compounded.readout.title);
   await expect(financingSection.locator("dl")).toContainText(compounded.readout.rows[1].value);

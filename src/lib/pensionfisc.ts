@@ -6,7 +6,7 @@
  * recomputes a pension cost; it only validates, selects and formats the exported values.
  */
 
-export const SUPPORTED_SCHEMA = 1;
+export const SUPPORTED_SCHEMA = 2;
 
 export interface IndexationYear {
   readonly fiscal_year: number;
@@ -55,12 +55,16 @@ export interface TransitionPanel {
   readonly scenarios: Readonly<Record<string, readonly TransitionYear[]>>;
 }
 
+/** How July increases accumulate: on a fixed baseline, on a baseline reviewed every three years, or compounding. */
+export type IncreaseMethod = "baseline" | "baseline_review" | "compounding";
+export const INCREASE_METHODS: readonly IncreaseMethod[] = ["baseline", "baseline_review", "compounding"];
+
 export interface OptionRow {
   readonly commuted_share: number;
   readonly averaging_months: number;
   readonly indexation_rule: string;
   readonly long_run_cpi_pct: number;
-  readonly compounding: boolean;
+  readonly increase_method: IncreaseMethod;
   readonly discount_rate: number;
   readonly pensionable_pay: number;
   readonly gross_pension: number;
@@ -76,7 +80,7 @@ export interface OptionRow {
 
 export type OptionSelection = Pick<
   OptionRow,
-  "commuted_share" | "averaging_months" | "indexation_rule" | "long_run_cpi_pct" | "compounding" | "discount_rate"
+  "commuted_share" | "averaging_months" | "indexation_rule" | "long_run_cpi_pct" | "increase_method" | "discount_rate"
 >;
 
 export interface OptionsPanel {
@@ -106,14 +110,14 @@ export interface FinancingYear {
 export interface FinancingScenario {
   readonly indexation_rule: string;
   readonly long_run_cpi_pct: number;
-  readonly compounding: boolean;
+  readonly increase_method: IncreaseMethod;
   readonly stock_growth: number;
   readonly series: readonly FinancingYear[];
 }
 
 export type FinancingSelection = Pick<
   FinancingScenario,
-  "indexation_rule" | "long_run_cpi_pct" | "compounding" | "stock_growth"
+  "indexation_rule" | "long_run_cpi_pct" | "increase_method" | "stock_growth"
 >;
 
 export interface FinancingPanel {
@@ -170,12 +174,16 @@ const OPTION_NUMERIC = [
   "pv_total_with_unverified_items",
 ];
 const FINANCING_YEAR_KEYS = ["fiscal_year", "total_pkr_bn", "pct_of_net_revenue", "pct_of_gdp", "real_value_index"];
-const OPTION_KEYS = ["commuted_share", "averaging_months", "indexation_rule", "long_run_cpi_pct", "compounding", "discount_rate"];
-const FINANCING_KEYS = ["indexation_rule", "long_run_cpi_pct", "compounding", "stock_growth"];
+const OPTION_KEYS = ["commuted_share", "averaging_months", "indexation_rule", "long_run_cpi_pct", "increase_method", "discount_rate"];
+const FINANCING_KEYS = ["indexation_rule", "long_run_cpi_pct", "increase_method", "stock_growth"];
 /** Grid values the components look up by name, so they must exist. */
 const REQUIRED_COMMUTED = [0.25, 0.35];
 const REQUIRED_AVERAGING = [24, 36];
 const REQUIRED_STOCK_GROWTH = [0.02, 0.05];
+
+function isIncreaseMethod(value: unknown): value is IncreaseMethod {
+  return INCREASE_METHODS.some((m) => m === value);
+}
 
 function sameSelection(row: unknown, selection: unknown, keys: readonly string[]): boolean {
   if (!isRecord(row) || !isRecord(selection)) return false;
@@ -194,7 +202,7 @@ function isFullFactorial(rows: readonly Record<string, unknown>[], keys: readonl
   return seen.size === rows.length && rows.length === expected;
 }
 
-function hasAll(rows: readonly Record<string, unknown>[], key: string, required: readonly number[]): boolean {
+function hasAll(rows: readonly Record<string, unknown>[], key: string, required: readonly (number | string)[]): boolean {
   return required.every((value) => rows.some((row) => row[key] === value));
 }
 
@@ -229,7 +237,7 @@ function optionsProblem(options: unknown): string | null {
   if (!isRecord(options) || !Array.isArray(options.grid) || options.grid.length === 0) return "no option grid";
   const grid = options.grid as Record<string, unknown>[];
   const wellFormed = grid.every(
-    (row) => allFinite(row, OPTION_NUMERIC) && typeof row.compounding === "boolean" && typeof row.indexation_rule === "string" && (row.pv_total as number) > 0,
+    (row) => allFinite(row, OPTION_NUMERIC) && isIncreaseMethod(row.increase_method) && typeof row.indexation_rule === "string" && (row.pv_total as number) > 0,
   );
   if (!wellFormed) return "an option row is malformed";
   const retiree = options.retiree;
@@ -237,6 +245,7 @@ function optionsProblem(options: unknown): string | null {
     allFinite(retiree, ["service_years", "married_share", "life_expectancy_at_birth", "replacement_rate", "commutation_factor", "restoration_years"]);
   if (!retireeOk || typeof options.unverified_items_note !== "string") return "option notes are missing";
   if (!isFullFactorial(grid, OPTION_KEYS)) return "the option grid is not a full set of combinations";
+  if (!hasAll(grid, "increase_method", INCREASE_METHODS)) return "the option grid lacks one of the three increase methods";
   if (!hasAll(grid, "commuted_share", REQUIRED_COMMUTED) || !hasAll(grid, "averaging_months", REQUIRED_AVERAGING)) {
     return "the option grid lacks the 25%/35% or 24/36-month values";
   }
@@ -253,12 +262,13 @@ function financingProblem(financing: unknown): string | null {
     if (!series.every((row) => allFinite(row, FINANCING_YEAR_KEYS))) return "a financing year is not numeric";
     if (!ascending(series.map((row: Record<string, unknown>) => row.fiscal_year))) return "financing years are not in order";
     if (!series.some((row: Record<string, unknown>) => (row.pct_of_net_revenue as number) > 0)) return "a financing scenario has no positive share";
-    const typed = typeof scenario.compounding === "boolean" && typeof scenario.indexation_rule === "string" &&
+    const typed = isIncreaseMethod(scenario.increase_method) && typeof scenario.indexation_rule === "string" &&
       typeof scenario.stock_growth === "number" && typeof scenario.long_run_cpi_pct === "number";
     if (!typed) return "a financing scenario is malformed";
   }
   if (!isFullFactorial(grid, FINANCING_KEYS)) return "the financing grid is not a full set of combinations";
   if (!hasAll(grid, "stock_growth", REQUIRED_STOCK_GROWTH)) return "the financing grid lacks the 2% and 5% stock growth";
+  if (!hasAll(grid, "increase_method", INCREASE_METHODS)) return "the financing grid lacks one of the three increase methods";
   if (!grid.some((s) => sameSelection(s, financing.defaults, FINANCING_KEYS))) return "the default scenario is not in the grid";
   const jump = financing.jump_off;
   if (!isRecord(jump) || !allFinite(jump, ["fiscal_year", "pension_bill_pkr_bn", "net_revenue_pkr_bn"]) || typeof jump.source !== "string") {
@@ -404,7 +414,7 @@ export function findOption(grid: readonly OptionRow[], selection: OptionSelectio
       row.averaging_months === selection.averaging_months &&
       row.indexation_rule === selection.indexation_rule &&
       row.long_run_cpi_pct === selection.long_run_cpi_pct &&
-      row.compounding === selection.compounding &&
+      row.increase_method === selection.increase_method &&
       row.discount_rate === selection.discount_rate,
   );
 }
@@ -414,7 +424,7 @@ export function findScenario(grid: readonly FinancingScenario[], selection: Fina
     (s) =>
       s.indexation_rule === selection.indexation_rule &&
       s.long_run_cpi_pct === selection.long_run_cpi_pct &&
-      s.compounding === selection.compounding &&
+      s.increase_method === selection.increase_method &&
       s.stock_growth === selection.stock_growth,
   );
 }

@@ -37,8 +37,22 @@ test("the costing panel states the unverified items and the commutation sign che
   const section = page.locator("section[aria-labelledby='options-heading']");
 
   await expect(section).toContainText("Rs13.1 m");
-  await expect(section).toContainText("Not included: retained increases and the medical allowance");
-  await expect(section).toContainText("no saving is claimed");
+  await expect(section).toContainText("Not included: the unverified retained increases and the medical allowance");
+  await expect(section).toContainText("treat it as about zero");
+  await expect(section).toContainText("No saving is claimed");
+});
+
+test("a three-yearly baseline review raises the lifetime cost and the end-of-horizon share", async ({ page }) => {
+  await page.goto(PATH);
+  const options = page.locator("section[aria-labelledby='options-heading']");
+  await expect(options).toContainText("Rs13.1 m");
+  await options.getByRole("radio", { name: /baseline reviewed every 3 years/ }).check();
+  await expect(options).toContainText("Rs15.5 m");
+
+  const financing = page.locator("section[aria-labelledby='financing-heading']");
+  const milestones = financing.locator("table", { has: page.locator("caption", { hasText: "Milestones" }) });
+  await financing.getByRole("radio", { name: /baseline reviewed every 3 years/ }).check();
+  await expect(milestones.locator("tbody tr").last()).toContainText("7.7%");
 });
 
 test("choosing 36-month averaging lowers the pension and reports the change against current rules", async ({ page }) => {

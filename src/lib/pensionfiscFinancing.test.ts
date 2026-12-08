@@ -18,7 +18,7 @@ describe("growthBand", () => {
     expect(band).not.toBeNull();
     expect(band?.low.stock_growth).toBe(0.02);
     expect(band?.high.stock_growth).toBe(0.05);
-    expect(band?.low.compounding).toBe(scenario.compounding);
+    expect(band?.low.increase_method).toBe(scenario.increase_method);
     expect(band?.high.long_run_cpi_pct).toBe(scenario.long_run_cpi_pct);
   });
 

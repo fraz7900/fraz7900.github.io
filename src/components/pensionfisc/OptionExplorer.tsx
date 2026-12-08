@@ -8,6 +8,7 @@ import {
   changePct, commutationCheck, currentRulesOption, findOption, formatPct, formatRupees, formatSignedPct,
   type OptionSelection, type OptionsPanel,
   ILLUSTRATIVE_NOTE,
+  type IncreaseMethod,
 } from "@/lib/pensionfisc";
 import {
   costStripDomain, maxAbsChangeVsCurrent, previewOption, previewReadout, selectionSummary, type OptionKey,
@@ -25,9 +26,10 @@ const RULES: readonly Choice<string>[] = [
   { value: "two_year_cpi", label: "Two-year average CPI", hint: "IMF-style rule" },
   { value: "scenario_80pct_three_year", label: "80% of three-year average CPI", hint: "scenario" },
 ];
-const METHODS: readonly Choice<boolean>[] = [
-  { value: false, label: "Increases add up", hint: "as the 2025 O.M. is written" },
-  { value: true, label: "Increases compound", hint: "upper bound" },
+const METHODS: readonly Choice<IncreaseMethod>[] = [
+  { value: "baseline", label: "Increases add up", hint: "no baseline review" },
+  { value: "baseline_review", label: "Add up, baseline reviewed every 3 years", hint: "an assumed reading of O.M. para (d)" },
+  { value: "compounding", label: "Increases compound", hint: "upper bound" },
 ];
 const CPI: readonly Choice<number>[] = [5, 7, 9].map((v) => ({ value: v, label: `${v}% a year` }));
 const DISCOUNT: readonly Choice<number>[] = [0.08, 0.1, 0.12].map((v) => ({ value: v, label: formatPct(v * 100, 0) }));
@@ -75,7 +77,7 @@ export function OptionExplorer({ panel }: { panel: OptionsPanel }) {
         <ChoiceGroup legend="Commuted share" choices={COMMUTED} value={selection.commuted_share} onChange={set("commuted_share")} onPreview={previewing("commuted_share")} />
         <ChoiceGroup legend="Pay used for the pension" choices={AVERAGING} value={selection.averaging_months} onChange={set("averaging_months")} onPreview={previewing("averaging_months")} />
         <ChoiceGroup legend="Indexation rule" choices={RULES} value={selection.indexation_rule} onChange={set("indexation_rule")} onPreview={previewing("indexation_rule")} />
-        <ChoiceGroup legend="How increases accumulate" choices={METHODS} value={selection.compounding} onChange={set("compounding")} onPreview={previewing("compounding")} />
+        <ChoiceGroup legend="How increases accumulate" choices={METHODS} value={selection.increase_method} onChange={set("increase_method")} onPreview={previewing("increase_method")} />
         <ChoiceGroup legend="CPI inflation from FY27" choices={CPI} value={selection.long_run_cpi_pct} onChange={set("long_run_cpi_pct")} onPreview={previewing("long_run_cpi_pct")} />
         <ChoiceGroup legend="Discount rate" choices={DISCOUNT} value={selection.discount_rate} onChange={set("discount_rate")} onPreview={previewing("discount_rate")} />
       </div>
@@ -112,7 +114,7 @@ export function OptionExplorer({ panel }: { panel: OptionsPanel }) {
           />
           <PvBreakdown row={row} restorationYears={retiree.restoration_years} />
           <p className="border-t border-line pt-3 text-sm text-muted">
-            Not included: retained increases and the medical allowance, worth about{" "}
+            Not included: the unverified retained increases and the medical allowance, worth about{" "}
             <span className="font-mono tabular-nums text-ink">{formatRupees(row.pv_unverified_extra)}</span> more under the
             engine&rsquo;s current assumptions. {panel.unverified_items_note}
           </p>
@@ -127,8 +129,9 @@ export function OptionExplorer({ panel }: { panel: OptionsPanel }) {
               Cutting the share to 25% changes the lifetime cost by{" "}
               <span className="font-mono tabular-nums text-ink">{formatSignedPct(check.verified_change_pct)}</span> on verified rules, and by{" "}
               <span className="font-mono tabular-nums text-ink">{formatSignedPct(check.with_unverified_change_pct)}</span> once retained
-              increases and the medical allowance, which are paid on the net pension, are added. The sign depends on rules that are
-              not yet verified, so no saving is claimed.
+              increases and the medical allowance, which are paid on the net pension, are added. Which of the two applies depends on rules that
+              are not yet verified. On verified rules alone the result stays within about two percent either way across the other
+              choices on this page and changes sign, so treat it as about zero. No saving is claimed.
             </p>
           </section>
         )}
