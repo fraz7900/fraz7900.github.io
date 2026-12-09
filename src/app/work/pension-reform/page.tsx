@@ -25,7 +25,7 @@ import {
 export const metadata: Metadata = {
   title: "Pension reform case study",
   description:
-    "How Fraz Ahmed, at Pakistan's Ministry of Finance, revalued federal pension liabilities at PKR 12.0 trillion, co-drafted IMF programme pension commitments and built the legal framework for a funded defined-contribution scheme.",
+    "How Fraz Ahmed, at Pakistan's Ministry of Finance, revalued federal pension liabilities (July 2023), co-drafted IMF programme pension commitments and built the legal framework for a funded defined-contribution scheme.",
 };
 
 /** One exhibit per walkthrough step, in PENSION_STEPS order. */

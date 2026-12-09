@@ -146,7 +146,7 @@ export const HIRING_LENSES: readonly HiringLens[] = [
       },
       {
         claim: "Makes trade-offs explicit under constraints",
-        detail: "At Pakistan’s Ministry of Finance I turned a PKR 12.0 trillion pension liability into rules, financing paths and a funded scheme, the same discipline I bring to product decisions.",
+        detail: "At Pakistan’s Ministry of Finance I turned a federal pension liability into rules, financing paths and a funded scheme, the same discipline I bring to product decisions.",
         source: "CV",
         href: "/work/pension-reform/",
       },

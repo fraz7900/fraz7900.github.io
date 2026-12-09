@@ -50,7 +50,7 @@ export const RESEARCH_INFORMS: Readonly<Record<PracticeAreaId, string>> = {
   consulting:
     "On the Wabtec engagement every figure carried an evidence ID and a grade, and a script checked all 50 slide claims against archived sources.",
   "public-finance":
-    "Diagnosing the pension bill in revenue terms (14.3% of federal net revenue) made the trade-off visible to decision-makers who don’t read actuarial reports.",
+    "Diagnosing the pension bill in revenue terms (about a tenth of federal net revenue today) made the trade-off visible to decision-makers who don’t read actuarial reports.",
   advising:
     "Admissions and scholarship updates on this site link to their official source and say when I last checked it; anything I couldn’t check is labelled that way.",
 };
@@ -159,10 +159,10 @@ export const WORKBENCH_AREAS: readonly WorkbenchArea[] = [
     steps: [
       {
         name: "Policy question",
-        detail: "How do you reform a pension promise already costing 14% of federal net revenue without breaking faith with 1.8 million pensioners or the budget?",
+        detail: "How do you reform a pension promise now costing about a tenth of federal net revenue without breaking faith with pensioners or the budget?",
       },
-      { name: "Fiscal analysis", detail: "The actuarial revaluation of federal pension liabilities (July 2023): PKR 12.0 trillion." },
-      { name: "Trade-offs", detail: "Costed parametric reforms for 1.8 million pensioners." },
+      { name: "Fiscal analysis", detail: "The actuarial revaluation of federal pension liabilities (July 2023)." },
+      { name: "Trade-offs", detail: "Costed parametric pension reform options." },
       {
         name: "Implementation",
         detail: "Co-drafted the pension commitments for the IMF Extended Fund Facility and drafted the legal framework for a funded defined-contribution scheme.",

@@ -26,7 +26,7 @@ const FEATURES: readonly Feature[] = [
     badges: ["Public finance", "Ministry of Finance · 2022–2025"],
     title: "Pension reform at Pakistan’s Ministry of Finance",
     summary:
-      "Revalued federal pension liabilities at PKR 12.0 trillion, co-drafted the pension commitments for the US$7 billion IMF Extended Fund Facility, and drafted the legal framework for a funded defined-contribution scheme run by licensed private fund managers.",
+      "Revalued federal pension liabilities (July 2023), co-drafted the pension commitments for the US$7 billion IMF Extended Fund Facility, and drafted the legal framework for a funded defined-contribution scheme run by licensed private fund managers.",
     href: "/work/pension-reform/",
   },
   {

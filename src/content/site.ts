@@ -43,7 +43,7 @@ export const TAGLINES = [
 /** Scrolling credentials strip under the hero. */
 export const TICKER = [
   "Fulbright Scholar · CMU Heinz",
-  "PKR 12.0tn pension revaluation",
+  "July 2023 pension revaluation",
   "IMF EFF pension commitments",
   "Ministry of Finance, Pakistan · 2022–2025",
   "World Bank · Jamaica pension design",

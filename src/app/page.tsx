@@ -77,7 +77,7 @@ function About() {
         <div className="prose-body text-ink/90">
           <p>{SITE.supportingCopy}</p>
           <p>
-            At Pakistan’s Ministry of Finance I worked on pension reform: the PKR 12.0 trillion revaluation of
+            At Pakistan’s Ministry of Finance I worked on pension reform: the July 2023 actuarial revaluation of
             federal pension liabilities, the pension commitments under the IMF Extended Fund Facility, and the legal
             framework for a funded defined-contribution scheme. Before that, at Persivia, I was Product Manager on
             CareTrak, leading the operational launch of an EHR-integrated clinical AI workflow.{" "}

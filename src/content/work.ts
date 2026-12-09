@@ -118,7 +118,7 @@ export const WORK_ITEMS: readonly WorkItem[] = [
     title: "Pension reform: from an unfunded promise to a funded scheme",
     context: "Ministry of Finance, Pakistan",
     years: "2022–2025",
-    summary: "Revalued federal pension liabilities at PKR 12.0 trillion, co-drafted the IMF EFF pension commitments and drafted the legal framework for a funded defined-contribution scheme.",
+    summary: "Revalued federal pension liabilities (July 2023), co-drafted the IMF EFF pension commitments and drafted the legal framework for a funded defined-contribution scheme.",
     status: "case-study",
     href: "/work/pension-reform/",
   },

@@ -64,8 +64,8 @@ export default function AboutPage() {
           <p>
             <strong className="font-semibold text-ink">Public finance.</strong> From 2022 to 2025 I was a Section
             Officer in the Regulations Wing of Pakistan’s Ministry of Finance. I ran the actuarial revaluation of
-            federal pension liabilities (PKR 12.0 trillion), co-drafted the pension commitments for the US$7 billion
-            IMF Extended Fund Facility, costed parametric reforms for 1.8 million pensioners, and drafted the legal
+            federal pension liabilities (July 2023), co-drafted the pension commitments for the US$7 billion
+            IMF Extended Fund Facility, costed parametric pension reform options, and drafted the legal
             framework for a funded defined-contribution scheme invested by licensed private fund managers.{" "}
             <Link href="/work/pension-reform/" className="link-accent">
               Read the pension reform case study

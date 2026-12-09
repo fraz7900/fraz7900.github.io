@@ -314,8 +314,8 @@ test("pension reform walkthrough shows sourced exhibits for every step", async (
 
   await expect(page.getByRole("tabpanel")).toContainText("PKR 470bn");
   await tabs.nth(1).click();
-  await expect(page.getByRole("tabpanel")).toContainText("≈ PKR 11.0tn");
-  await expect(page.getByRole("tabpanel")).toContainText("PKR 12.0tn");
+  await expect(page.getByRole("tabpanel")).toContainText("PKR 2.9tn");
+  await expect(page.getByRole("tabpanel")).toContainText("PKR 1,169bn");
   await tabs.nth(2).click();
   await expect(page.getByRole("tabpanel").getByRole("row")).toHaveCount(6);
 

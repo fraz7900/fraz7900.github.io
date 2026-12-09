@@ -62,7 +62,7 @@ export const LOG: readonly LogEntry[] = [
   {
     date: "2023.07",
     kind: "Valuation",
-    text: "Ran the actuarial revaluation of federal pension liabilities: PKR 12.0 trillion.",
+    text: "Ran the actuarial revaluation of federal pension liabilities.",
     href: "/work/pension-reform/",
     linkText: "Case study",
   },
