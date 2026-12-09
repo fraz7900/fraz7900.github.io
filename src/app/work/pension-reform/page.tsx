@@ -79,6 +79,14 @@ export default function PensionReformPage() {
             <span aria-hidden="true">◆</span>
             {PENSIONFISC.status}
           </p>
+          <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            <a href="https://github.com/fraz7900/pensionfisc-engine" target="_blank" rel="noreferrer" className="link-accent">
+              Source code and audit log on GitHub
+            </a>
+            <Link href="/tools/pensionfisc/" className="link-accent">
+              Try the scenario tool
+            </Link>
+          </p>
         </div>
       </CaseSection>
       <CaseSection id="lessons" index="07" title="What I took from it">

@@ -79,7 +79,7 @@ export const PENSION_STEPS: readonly WalkthroughStep[] = [
     title: "Build the funded scheme",
     summary: "A defined-contribution scheme invested by licensed private fund managers.",
     myWork: [
-      "Co-designed a public-private pension delivery model: a funded defined-contribution scheme in which licensed private fund managers invest a 10% employee and 20% government contribution.",
+      "Co-designed a public-private pension delivery model: a funded defined-contribution scheme in which licensed private fund managers invest a 10% employee and 12% government contribution.",
       "Drafted its legal framework (S.R.O. 1728(I)/2025), drawing on Malaysia, Sri Lanka, the UK and Kenya.",
       "Served as focal person for implementation: licensing and onboarding fund managers with the State Bank of Pakistan and SECP, and payroll-based contribution collection with the Accountant General Pakistan Revenues.",
     ],
@@ -87,7 +87,7 @@ export const PENSION_STEPS: readonly WalkthroughStep[] = [
       "A funded scheme only works if money actually moves: payroll has to collect it, regulators have to license managers, and members have to see their accounts. Coordinating those institutions was the delivery work.",
     mockupLabel: "How a contribution flows through the DC scheme",
     notes: [
-      { pin: 1, text: "Contributions: 10% from the employee, 20% from the government." },
+      { pin: 1, text: "Contributions: 10% from the employee, 12% from the government." },
       { pin: 2, text: "Collected through payroll by the Accountant General Pakistan Revenues." },
       { pin: 3, text: "Invested by private fund managers licensed and onboarded with SECP and the State Bank." },
     ],
@@ -143,7 +143,7 @@ export const PENSIONFISC = {
   title: "What I’m building now: pensionfisc",
   body:
     "An open-source Python toolkit for costing public pension reform, starting with Pakistan’s federal civil-service scheme. Every scheme rule is stored with its legal citation and effective date, only public sources are used, and every claimed figure is backed by a test and logged in an audit file, including the checks that failed.",
-  status: "Pre-release. The engine is built and tested but not yet validated against outturns, so it isn’t an official estimate.",
+  status: "Pre-release. The engine is built and tested but not yet validated against outturns, so it isn’t an official estimate. It was built in 2026 from public sources and is separate from my work at the Ministry.",
 } as const;
 
 export const PENSION_LESSONS = [

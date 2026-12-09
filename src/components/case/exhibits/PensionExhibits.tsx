@@ -108,7 +108,7 @@ export function DcFlowExhibit() {
       <div className="flex flex-col gap-2 md:flex-row md:items-stretch">
         <div className="flex flex-col gap-2 md:w-44">
           <FlowNode title="Employee" detail="10% of pay" pin={1} />
-          <FlowNode title="Government" detail="20% of pay" />
+          <FlowNode title="Government" detail="12% of pay" />
         </div>
         <FlowArrow />
         <FlowNode title="Payroll collection" detail="Accountant General Pakistan Revenues deducts and remits contributions" pin={2} />
