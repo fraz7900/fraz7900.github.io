@@ -62,7 +62,7 @@ export const STATUS_LOG: readonly { readonly text: string; readonly toConfirm?: 
 ];
 
 export const COUNTERS = [
-  { value: 12, suffix: "tn", label: "PKR of federal pension liabilities revalued (2023)" },
+  { value: 7, suffix: "bn", label: "US$ IMF Extended Fund Facility (2024) whose pension commitments I co-drafted" },
   { value: 174, suffix: "k", label: "informal workers in scope of the Jamaica pension design" },
   { value: 50, suffix: "+", label: "healthcare facilities on CareTrak" },
   { value: 30, suffix: "%", label: "shorter EHR implementation time" },
@@ -102,6 +102,7 @@ const PORTFOLIO_COMMANDS: readonly NavItem[] = [
   { href: "/#map", label: "Strategy map", description: "How the work connects, as a live graph", kind: "go" },
   { href: "/tools/workflow-roi/", label: "ROI calculator", description: "Estimate the monthly value of a workflow change", kind: "tool" },
   { href: "/tools/longview/", label: "Longview research demo", description: "What Microsoft's reference price assumes, with SEC evidence", kind: "tool" },
+  { href: "/tools/pensionfisc/", label: "Pension scenario tool", description: "Pension increases, retiree option costs and the pension bill against revenue, from public data", kind: "tool" },
 ];
 
 /** Advising sub-pages: in the command menu, but kept out of the top-level navigation. */
