@@ -57,7 +57,7 @@ export const TICKER = [
 export const STATUS_LOG: readonly { readonly text: string; readonly toConfirm?: boolean }[] = [
   { text: "MSPPM–Data Analytics at Carnegie Mellon’s Heinz College as a Fulbright Scholar, graduating May 2027." },
   { text: "Teaching assistant for Time Series Forecasting in Python since January 2026." },
-  { text: "Previously Section Officer at Pakistan’s Ministry of Finance (2022–2025), working on pension reform." },
+  { text: "Previously Desk Officer at Pakistan’s Ministry of Finance (2022–2025), working on pension reform." },
   { text: "Before that, Product Manager on CareTrak at Persivia (2020–2022)." },
 ];
 

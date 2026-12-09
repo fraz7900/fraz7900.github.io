@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const QUICK_FACTS = [
   { term: "now", detail: "MSPPM–Data Analytics, CMU Heinz College · Fulbright Scholar · graduating May 2027" },
   { term: "teaching", detail: "TA, Time Series Forecasting in Python" },
-  { term: "2022–2025", detail: "Section Officer, Ministry of Finance, Pakistan" },
+  { term: "2022–2025", detail: "Desk Officer, Ministry of Finance, Pakistan" },
   { term: "2020–2022", detail: "Product Manager, CareTrak, Persivia" },
   { term: "tools", detail: "Python, R, Stata, SQL, Excel, Tableau, Power BI" },
 ] as const;
@@ -62,8 +62,8 @@ export default function AboutPage() {
       <div className="lg:col-start-1 lg:row-start-3">
         <div className="prose-body text-ink/90">
           <p>
-            <strong className="font-semibold text-ink">Public finance.</strong> From 2022 to 2025 I was a Section
-            Officer in the Regulations Wing of Pakistan’s Ministry of Finance. I ran the actuarial revaluation of
+            <strong className="font-semibold text-ink">Public finance.</strong> From 2022 to 2025 I was a Desk
+            Officer in the Finance Division of Pakistan’s Ministry of Finance. I ran the actuarial revaluation of
             federal pension liabilities (July 2023), co-drafted the pension commitments for the US$7 billion
             IMF Extended Fund Facility, costed parametric pension reform options, and drafted the legal
             framework for a funded defined-contribution scheme invested by licensed private fund managers.{" "}

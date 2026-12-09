@@ -7,7 +7,7 @@
 import type { WalkthroughStep } from "./walkthrough";
 
 export const PENSION_CASE_FILE = [
-  { term: "Role", detail: "Section Officer (BS-17), Regulations Wing" },
+  { term: "Role", detail: "Desk Officer, Finance Division" },
   { term: "Organisation", detail: "Ministry of Finance, Government of Pakistan" },
   { term: "Dates", detail: "November 2022 – July 2025" },
   { term: "Worked with", detail: "IMF staff, State Bank of Pakistan, SECP, Accountant General Pakistan Revenues" },

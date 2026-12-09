@@ -69,7 +69,7 @@ export const LOG: readonly LogEntry[] = [
   {
     date: "2022.11",
     kind: "New role",
-    text: "Joined Pakistan’s Ministry of Finance as Section Officer (BS-17) in the Regulations Wing.",
+    text: "Joined Pakistan’s Ministry of Finance as Desk Officer in the Finance Division.",
   },
   {
     date: "2020.09",
