@@ -60,7 +60,7 @@ export const OPEN_QUESTIONS: readonly Pending[] = [];
 export const EHR_INTRO = {
   title: "Closing EHR interoperability gaps across 50+ health systems",
   shortTitle: "CareTrak EHR interoperability",
-  context: "Persivia · Healthcare SaaS · 2020–2022",
+  context: "Persivia · Healthcare SaaS · 2019–2021",
   lede: "At Persivia I was the product manager for CareTrak, a population health and value-based care platform. Health systems sent us their EHR data as flat files, and data went missing. I made the call to move to an API-first architecture, led the 10 software engineers and 3 QA analysts who built it, and wrote the acceptance criteria for go-live. Across 50+ health systems, implementation time fell by a reported 30%.",
 } as const;
 

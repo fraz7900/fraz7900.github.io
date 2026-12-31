@@ -292,10 +292,10 @@ export const PRODUCT_WORK: readonly ProductWork[] = [
     cta: "Use the calculator",
   },
   {
-    title: "Longview: provenance-first research demo",
-    kind: "Research demo · Historical snapshot",
+    title: "Longview: citation-grounded research demo",
+    kind: "Research demo · Historical snapshot · Provenance-first",
     years: "2026",
-    summary: "A provenance-first snapshot I designed and built where every calculated figure traces back to its exact source filing row.",
+    summary: "No-hallucination design demo where every calculated figure traces back to its exact source filing row (not an investment pitch).",
     href: "/tools/longview/",
     cta: "Explore the snapshot",
   },

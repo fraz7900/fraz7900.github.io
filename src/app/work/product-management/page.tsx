@@ -141,6 +141,10 @@ export default function ProductManagementPage() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 max-w-2xl text-xs leading-relaxed text-faint">
+          Data hygiene note: mockups and figures on this portfolio reflect anonymized workflows, synthetic examples, or
+          public disclosures. No proprietary, client, or patient data is shown.
+        </p>
       </Block>
 
       <section aria-labelledby="hire-heading" className="glass flex flex-col items-start gap-4 rounded-2xl p-6 sm:p-10">

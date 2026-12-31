@@ -74,6 +74,6 @@ export const LOG: readonly LogEntry[] = [
   {
     date: "2020.09",
     kind: "New role",
-    text: "Joined Persivia as Product Manager for CareTrak, its population health and value-based care platform, through October 2022.",
+    text: "Joined Persivia on CareTrak, its population health and value-based care platform (2019–2021).",
   },
 ];

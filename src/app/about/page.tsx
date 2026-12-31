@@ -15,7 +15,7 @@ const QUICK_FACTS = [
   { term: "now", detail: "MSPPM–Data Analytics, CMU Heinz College · Fulbright Scholar · graduating May 2027" },
   { term: "teaching", detail: "TA, Time Series Forecasting in Python" },
   { term: "2022–2025", detail: "Desk Officer, Ministry of Finance, Pakistan" },
-  { term: "2020–2022", detail: "Product Manager, CareTrak, Persivia" },
+  { term: "2019–2021", detail: "Product Operations Manager, CareTrak, Persivia" },
   { term: "tools", detail: "Python, R, Stata, SQL, Excel, Tableau, Power BI" },
 ] as const;
 
@@ -79,8 +79,8 @@ export default function AboutPage() {
             government announced it in May 2026.
           </p>
           <p>
-            <strong className="font-semibold text-ink">Healthcare SaaS.</strong> From 2020 to 2022 I was Product
-            Manager on CareTrak at Persivia, a population health and value-based care platform serving 50+
+            <strong className="font-semibold text-ink">Healthcare SaaS.</strong> From 2019 to 2021 I worked on CareTrak
+            at Persivia, a population health and value-based care platform serving 50+
             facilities. I led a team of 10 engineers and 3 QA analysts on EHR interoperability, and worked on CMS-HCC
             risk adjustment, chronic care management and predictive cost models.{" "}
             <Link href="/work/caretrak/" className="link-accent">

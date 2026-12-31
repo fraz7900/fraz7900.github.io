@@ -15,7 +15,7 @@ interface Feature {
 const FEATURES: readonly Feature[] = [
   {
     mapId: "caretrak",
-    badges: ["Case study", "Persivia · 2020–2022"],
+    badges: ["Case study", "Persivia · 2019–2021"],
     title: "CareTrak: clinical AI from integration to production",
     summary:
       "How an EHR-integrated, NLP-supported workflow reached production on a platform serving 50+ facilities: integration, data readiness, evaluation, clinician review and launch metrics.",

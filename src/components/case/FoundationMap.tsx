@@ -17,7 +17,7 @@ export function FoundationMap() {
         </ul>
       </Layer>
       <Arrow label="supported by" />
-      <Layer label="CareTrak foundation, 2020–2022">
+      <Layer label="CareTrak foundation, 2019–2021">
         <ul className="grid gap-2 rounded-md border border-accent/50 bg-accent-soft/60 p-2.5 sm:grid-cols-5">
           {foundation.map((item) => (
             <li key={item} className="rounded bg-paper/60 px-3 py-2.5 text-sm font-medium text-ink">

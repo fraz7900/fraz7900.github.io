@@ -108,7 +108,7 @@ export const WORKBENCH_AREAS: readonly WorkbenchArea[] = [
     ],
     example: {
       title: "Closing EHR interoperability gaps across 50+ health systems",
-      context: "Persivia · CareTrak · 2020–2022",
+      context: "Persivia · CareTrak · 2019–2021",
     },
     note: null,
     links: [
