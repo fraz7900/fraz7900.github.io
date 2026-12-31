@@ -56,6 +56,11 @@ export default function ProductManagementPage() {
             <a href="#hiring-lens" className="btn-primary">
               See the evidence for your role
             </a>
+            {SITE.resumeHref && (
+              <a href={SITE.resumeHref} className="btn-ghost" download>
+                Download AI PM CV (PDF)
+              </a>
+            )}
             <Link href="/work/caretrak/" className="btn-ghost">
               Read the CareTrak case study
             </Link>
@@ -73,8 +78,9 @@ export default function ProductManagementPage() {
 
       <Block id="healthcare-saas" index="01" title="Healthcare SaaS at Persivia">
         <p className="mb-6 max-w-2xl leading-relaxed text-muted">
-          From 2020 to 2022 I was the product manager for CareTrak, Persivia’s population health and value-based care platform. Start
-          with the case below; the CareTrak walkthrough covers the launch that followed.
+          From 2019 to 2021 I worked on CareTrak, Persivia’s population health and value-based care platform (followed by
+          Xavor from 2021 to 2023 and Raast P2M at Pakistan’s Ministry of Finance from 2023 to 2025). Start with the case
+          below; the CareTrak walkthrough covers the launch that followed.
         </p>
         <EhrFeature />
       </Block>
@@ -142,13 +148,19 @@ export default function ProductManagementPage() {
           Hiring for product?
         </h2>
         <p className="max-w-2xl leading-relaxed text-muted">
-          I’m finishing the MSPPM–Data Analytics at Carnegie Mellon as a Fulbright Scholar (May 2027). I’d be glad to talk
-          about product, AI product and product strategy roles.
+          I’m finishing the MSPPM–Data Analytics (AI Management concentration) at Carnegie Mellon as a Fulbright Scholar
+          (May 2027). Available remotely on PKT (UTC+5) — 6–7h overlap with CET/CEST, 5–6h with London, and 8h with
+          UAE/KSA — and open to EU/GCC relocation.
         </p>
         <div className="flex flex-wrap gap-3">
           {EMAIL && (
             <a href={`${EMAIL.href}?subject=Product%20role%20for%20${encodeURIComponent(SITE.name)}`} className="btn-primary">
               Email me
+            </a>
+          )}
+          {SITE.resumeHref && (
+            <a href={SITE.resumeHref} className="btn-ghost" download>
+              Download AI PM CV (PDF)
             </a>
           )}
           {LINKEDIN && (

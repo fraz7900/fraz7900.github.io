@@ -26,7 +26,7 @@ export const SITE = {
   description:
     "Fraz Ahmed: product strategy, analytics, and enterprise strategy across healthcare SaaS and public finance.",
   /** Set to a path under /public (e.g. "/fraz-ahmed-resume.pdf") once a verified file is supplied. */
-  resumeHref: null as string | null,
+  resumeHref: "/fraz-ahmed-ai-pm-cv.pdf" as string | null,
   /** Set to a path under /public once an approved headshot is supplied. */
   headshotSrc: "/images/fraz-ahmed.jpg" as string | null,
   copyrightYear: 2026,
@@ -47,7 +47,7 @@ export const TICKER = [
   "IMF EFF pension commitments",
   "Ministry of Finance, Pakistan · 2022–2025",
   "World Bank · Jamaica pension design",
-  "Product Manager · Persivia, 2020–2022",
+  "Product Manager · Persivia, 2019–2021",
   "CareTrak · 50+ facilities",
   "Clinical NLP evaluation",
   "CMS-HCC risk adjustment",
@@ -58,7 +58,7 @@ export const STATUS_LOG: readonly { readonly text: string; readonly toConfirm?: 
   { text: "MSPPM–Data Analytics at Carnegie Mellon’s Heinz College as a Fulbright Scholar, graduating May 2027." },
   { text: "Teaching assistant for Time Series Forecasting in Python since January 2026." },
   { text: "Previously Desk Officer at Pakistan’s Ministry of Finance (2022–2025), working on pension reform." },
-  { text: "Before that, Product Manager on CareTrak at Persivia (2020–2022)." },
+  { text: "Before that, Product Operations Manager on CareTrak at Persivia (2019–2021), Product Manager at Xavor (2021–2023), and Product & Operations Analytics Manager on Raast P2M at Pakistan’s Ministry of Finance (2023–2025)." },
 ];
 
 export const COUNTERS = [

@@ -27,15 +27,15 @@ export interface Evidence {
 export const PRODUCT_INTRO = {
   title: "Product management portfolio",
   positioning:
-    "I’m a product manager for regulated, data-heavy products. I took an EHR-integrated clinical NLP workflow into production on a platform serving 50+ healthcare facilities, and I bring a public-finance analyst’s discipline to product strategy: frame the decision, make the trade-offs explicit, and measure what changes.",
-  roles: ["Product Manager", "AI Product Manager", "Product strategy"],
+    "I’m a builder AI & data product manager for regulated, high-stakes workflows across fintech payments and healthcare SaaS. From CareTrak’s clinical NLP rollout across 50+ facilities to Raast P2M’s national instant-payments rail targeting 2M merchants, I frame the decision, design evaluation and reconciliation gates, and ship verifiable artifacts. Remote-ready on PKT (UTC+5) — 6–7h overlap with CET/CEST, 5–6h with London, 8h with UAE/KSA.",
+  roles: ["AI Product Manager", "Product Manager", "Product Strategy", "PKT (UTC+5) · EU/GCC Overlap"],
 } as const;
 
 export const PRODUCT_FACTS = [
-  { value: "2020–2022", label: "Product Manager, CareTrak, Persivia" },
-  { value: "10 + 3", label: "software engineers and QA analysts led" },
-  { value: "50+", label: "healthcare facilities on the platform" },
-  { value: "30%", label: "shorter EHR implementation time" },
+  { value: "6 yrs", label: "regulated fintech & healthcare SaaS products (2019–2025)" },
+  { value: "50+", label: "healthcare facilities launched on CareTrak (Persivia, 2019–2021)" },
+  { value: "3,000+", label: "hospitals scored at Xavor (NLP refresh quarterly → monthly)" },
+  { value: "4d → <18h", label: "Raast P2M incident triage time (MoF, 2023–2025)" },
 ] as const;
 
 // ---------- Hiring lenses: what each kind of employer is looking for, and the evidence ----------
@@ -71,8 +71,13 @@ export const HIRING_LENSES: readonly HiringLens[] = [
         href: "/work/caretrak/#walkthrough",
       },
       {
+        claim: "Ran daily reconciliation on a national instant-payments rail",
+        detail: "At Pakistan’s Ministry of Finance (Raast P2M, 2023–2025), reconciled ledger, bank settlement, and tracking data daily, built a merchant dropout risk score (-19% 30-day dormancy), and cut incident triage from 4 days to under 18 hours.",
+        source: "CV",
+      },
+      {
         claim: "Measured adoption, quality and reliability together",
-        detail: "Built an operations dashboard in R combining clinical quality metrics, system uptime and workflow KPIs.",
+        detail: "Built an operations dashboard in R and Snowflake combining clinical quality metrics, system uptime and workflow KPIs.",
         source: "CV",
       },
       {
@@ -116,8 +121,13 @@ export const HIRING_LENSES: readonly HiringLens[] = [
         source: "CV",
       },
       {
-        claim: "Current LLM work",
-        detail: "The CareTrak work was classical clinical NLP (2020–2022), not LLMs. I’m now studying LLM applications at CMU: Application of NLX and LLMs, and Making Products Count (Data Science for Product Managers).",
+        claim: "Prototyped transformer-based NLP policy extraction",
+        detail: "At Xavor (2021–2023), built a transformer pipeline extracting reimbursement rules from payer policy PDFs, validated precision/recall on a held-out set, shifted refreshes from quarterly to monthly, and cut manual processing by 30%.",
+        source: "CV",
+      },
+      {
+        claim: "Current LLM & agentic workflow work",
+        detail: "CareTrak (2019–2021) was classical clinical NLP and Xavor (2021–2023) was transformer extraction — not LLMs. My 2026 LLM and evals work is through CMU (Application of NLX & LLMs, Operationalizing AI, Making Products Count) and live builder tools on this site.",
         source: "Coursework",
       },
     ],
@@ -134,8 +144,8 @@ export const HIRING_LENSES: readonly HiringLens[] = [
         href: "/work/caretrak/#foundation",
       },
       {
-        claim: "Understood the business model",
-        detail: "Managed health-financing analytics, including CMS-HCC risk adjustment for Medicare Advantage, aligning payments with patient risk.",
+        claim: "Understood regulated healthcare economics",
+        detail: "Managed risk-adjusted healthcare financing analytics (US CMS-HCC capitated risk adjustment), aligning payments with patient risk and claims evidence.",
         source: "CV",
       },
       {
@@ -252,7 +262,7 @@ export const PRODUCT_WORK: readonly ProductWork[] = [
   {
     title: "Closing EHR interoperability gaps across 50+ health systems",
     kind: "Case study · Healthcare SaaS · Persivia",
-    years: "2020–2022",
+    years: "2019–2021",
     summary: "The integration work behind CareTrak: the team I led, the API-first architecture, and a reported 30% cut in implementation time.",
     href: "/work/product-management/ehr-interoperability/",
     cta: "Read the case",
@@ -260,34 +270,42 @@ export const PRODUCT_WORK: readonly ProductWork[] = [
   {
     title: "CareTrak: clinical AI from integration to production",
     kind: "Case study · Healthcare SaaS · Persivia",
-    years: "2020–2022",
+    years: "2019–2021",
     summary: "A five-step walkthrough with annotated product mockups: integration, data readiness, NLP evaluation, clinician review and launch metrics.",
     href: "/work/caretrak/",
     cta: "Read the full case study",
   },
   {
+    title: "pensionfisc: audit-ready policy costing engine",
+    kind: "Live tool · Python · 159 automated tests",
+    years: "2026",
+    summary: "Built strictly from public sources with row-level legal citations, immutable audit logging, and 159 passing tests — demonstrating verifiable, citation-grounded systems.",
+    href: "/tools/pensionfisc/",
+    cta: "Open the live tool",
+  },
+  {
     title: "Workflow ROI calculator",
     kind: "Live tool · Product strategy",
     years: "2026",
-    summary: "A break-even model for workflow investments that I designed and built: change the assumptions and see what a change must save to pay for itself.",
+    summary: "A break-even model for AI and workflow investments that I designed and built: change the assumptions and see what a change must save to pay for itself.",
     href: "/tools/workflow-roi/",
     cta: "Use the calculator",
   },
   {
-    title: "Longview: filing-first equity research",
+    title: "Longview: provenance-first research demo",
     kind: "Research demo · Historical snapshot",
     years: "2026",
-    summary: "A Microsoft snapshot I designed and built: what a reference price implies about cash-flow growth, with every figure traced to an SEC filing row, and a synthetic portfolio comparison.",
+    summary: "A provenance-first snapshot I designed and built where every calculated figure traces back to its exact source filing row.",
     href: "/tools/longview/",
     cta: "Explore the snapshot",
   },
 ];
 
 export const PRODUCT_TOOLKIT = [
-  "Problem framing and trade-off analysis",
-  "Release gates and cohort rollout",
-  "AI evaluation design",
-  "Metric definitions and dashboards",
-  "Interoperability and data pipelines",
-  "Python · R · SQL · Databricks",
+  "AI evaluation design & error analysis",
+  "Human-in-the-loop review UX",
+  "Provenance-first & EU AI Act / GDPR-aligned risk awareness",
+  "Reconciliation & drift monitoring",
+  "PRDs, release gates & cohort rollout",
+  "Python · R · SQL · Snowflake · AWS · Databricks",
 ] as const;
