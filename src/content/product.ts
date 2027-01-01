@@ -27,8 +27,8 @@ export interface Evidence {
 export const PRODUCT_INTRO = {
   title: "Product management portfolio",
   positioning:
-    "I’m a builder AI & data product manager for regulated, high-stakes workflows across fintech payments and healthcare SaaS. From CareTrak’s clinical NLP rollout across 50+ facilities to Raast P2M’s national instant-payments rail targeting 2M merchants, I frame the decision, design evaluation and reconciliation gates, and ship verifiable artifacts. Remote-ready on PKT (UTC+5) — 6–7h overlap with CET/CEST, 5–6h with London, 8h with UAE/KSA.",
-  roles: ["AI Product Manager", "Product Manager", "Product Strategy", "PKT (UTC+5) · EU/GCC Overlap"],
+    "I build AI and data products for high-stakes areas like banking, payments, and healthcare. My job is turning messy, regulated problems into clear systems that catch errors, prevent abuse, and stay easy for real people to use. Remote-ready on PKT (UTC+5) with 5–8 hours of daily overlap across the UK, Europe, and the Gulf.",
+  roles: ["AI Product Manager", "Product Manager", "Fraud & Trust", "PKT (UTC+5) · EU/UK/GCC Overlap"],
 } as const;
 
 export const PRODUCT_FACTS = [
@@ -260,20 +260,20 @@ export interface ProductWork {
 
 export const PRODUCT_WORK: readonly ProductWork[] = [
   {
-    title: "PNC Bank (A.T. Kearney) — US Banking Fraud & Abuse AI PM Capstone",
-    kind: "Tepper School of Business Capstone · Tech consulting · United States",
+    title: "US Banking Fraud & Abuse — PNC Bank Capstone (A.T. Kearney)",
+    kind: "Tepper School of Business Capstone · United States",
     years: "Aug–Dec 2026",
-    summary: "AI PM product strategy for US multi-rail fraud & abuse (check, ACH R10/R29, wire/BEC, CNP): layered rules + calibrated ML scoring, tiered step-up/MFA/hold/HITL-review policy, and success criteria anchored to Nacha (<0.5% unauthorized returns), Reg E (10-day provisional credit SLA), Reg Z, FFIEC, and SR 11-7 model governance.",
+    summary: "AI PM strategy for stopping check, bank-transfer, wire, and card fraud without blocking good customers. Built around US rules (Nacha, Reg E, Reg Z, and federal model checks).",
     href: "/work/product-management/#visual-architecture",
-    cta: "Inspect US architecture & KPIs",
+    cta: "See diagram & goals",
   },
   {
-    title: "ai-platform-trust-lab: self-serve AI platform fraud & trust engine",
-    kind: "Open-source benchmark · Leak-free 60/20/20 ML · CI launch gate",
+    title: "ai-platform-trust-lab: Stopping Abuse on Self-Serve AI APIs",
+    kind: "Open-source project · Live charts & tests",
     years: "2026",
-    summary: "Hybrid rules + HistGradientBoosting decisioning across free-tier farming, API key resale & card testing: 5-action policy matrix, +61.2% net value uplift over rules (€17,867 vs €11,083 on EBA/ECB-calibrated testbed), and 2.15% legit dev friction.",
+    summary: "Public 20,000-event test combining safety rules and machine learning to stop credit farming, key resale, and stolen cards — saving 61.2% more than rules alone while slowing fewer real developers.",
     href: "https://github.com/fraz7900/ai-platform-trust-lab",
-    cta: "Inspect repo & scorecard",
+    cta: "See code & charts",
   },
   {
     title: "Closing EHR interoperability gaps across 50+ health systems",
