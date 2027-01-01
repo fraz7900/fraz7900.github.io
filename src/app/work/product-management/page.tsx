@@ -29,9 +29,9 @@ function Block({ id, index, title, children }: { id: string; index: string; titl
 
 const VISUAL_CASES = [
   {
-    title: "mistral-fraud-trust-lab: Self-Serve AI Fraud & Trust Decisioning Lab (2026)",
-    image: "/images/mistral-fraud-trust-architecture.jpg",
-    alt: "Five-stage fraud and trust decisioning architecture showing 4 attack vectors, signal layer, hybrid scoring engine, 5-action policy matrix, and human-in-the-loop appeals with GDPR masking.",
+    title: "ai-platform-trust-lab: Self-Serve AI Fraud & Trust Decisioning Lab (2026)",
+    image: "/images/ai-platform-trust-architecture.jpg",
+    alt: "Five-stage fraud and trust decisioning architecture showing 4 attack vectors, signal layer, hybrid scoring engine, 5-action policy matrix, and human-in-the-loop appeals with GDPR salted-hash logging.",
     charts: [
       {
         src: "/images/mistral-pr-friction.png",
@@ -48,7 +48,7 @@ const VISUAL_CASES = [
     solution: "Built a leak-free 60/20/20 Python ML benchmark (20,000 overlapping events) pairing a deterministic rules floor with HistGradientBoosting, a 5-action PSD2/SCA policy matrix (ALLOW / RATE_LIMIT / STEP_UP / MANUAL_REVIEW / BLOCK), and EUR value threshold tuning on validation.",
     skills: "Fraud & Trust decisioning · PSD2/SCA & GDPR policy · Asymmetric EUR unit economics · Hard-negative eval design · CI launch gates",
     result: "Hybrid @ 0.34: €17,867 net EUR saved (+61.2% vs €11,083 rules baseline) · Recall 40.8% → 73.8% · Legit dev FP rate cut 3.53% → 2.15% · All 5 policy tiers exercised (3/3 pytest gates pass).",
-    href: "https://github.com/fraz7900/mistral-fraud-trust-lab",
+    href: "https://github.com/fraz7900/ai-platform-trust-lab",
     cta: "Inspect public repo & eval gates",
   },
   {

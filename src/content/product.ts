@@ -260,11 +260,11 @@ export interface ProductWork {
 
 export const PRODUCT_WORK: readonly ProductWork[] = [
   {
-    title: "mistral-fraud-trust-lab: self-serve AI platform fraud & trust engine",
+    title: "ai-platform-trust-lab: self-serve AI platform fraud & trust engine",
     kind: "Open-source benchmark · EBA/ECB 2025 calibrated · Leak-free ML + CI gate",
     years: "2026",
     summary: "Hybrid rules + HistGradientBoosting decisioning across free-tier farming, API key resale & card testing: 5-action PSD2/SCA policy matrix, +61.2% net EUR uplift over rules (€17,867 vs €11,083), and 2.15% legit dev friction.",
-    href: "https://github.com/fraz7900/mistral-fraud-trust-lab",
+    href: "https://github.com/fraz7900/ai-platform-trust-lab",
     cta: "Inspect repo & EUR scorecard",
   },
   {
