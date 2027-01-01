@@ -260,20 +260,20 @@ export interface ProductWork {
 
 export const PRODUCT_WORK: readonly ProductWork[] = [
   {
-    title: "ai-platform-trust-lab: self-serve AI platform fraud & trust engine",
-    kind: "Open-source benchmark · EBA/ECB 2025 calibrated · Leak-free ML + CI gate",
-    years: "2026",
-    summary: "Hybrid rules + HistGradientBoosting decisioning across free-tier farming, API key resale & card testing: 5-action PSD2/SCA policy matrix, +61.2% net EUR uplift over rules (€17,867 vs €11,083), and 2.15% legit dev friction.",
-    href: "https://github.com/fraz7900/ai-platform-trust-lab",
-    cta: "Inspect repo & EUR scorecard",
+    title: "PNC Bank (A.T. Kearney) — US Banking Fraud & Abuse AI PM Capstone",
+    kind: "Tepper School of Business Capstone · Tech consulting · United States",
+    years: "Aug–Dec 2026",
+    summary: "AI PM product strategy for US multi-rail fraud & abuse (check, ACH R10/R29, wire/BEC, CNP): layered rules + calibrated ML scoring, tiered step-up/MFA/hold/HITL-review policy, and success criteria anchored to Nacha (<0.5% unauthorized returns), Reg E (10-day provisional credit SLA), Reg Z, FFIEC, and SR 11-7 model governance.",
+    href: "/work/product-management/#visual-architecture",
+    cta: "Inspect US architecture & KPIs",
   },
   {
-    title: "A.T. Kearney — Fraud & Abuse AI PM Capstone (Tepper School of Business)",
-    kind: "Capstone project · Tech consulting · United States",
-    years: "Aug–Dec 2026",
-    summary: "AI Product Management role in a US tech-consulting capstone with A.T. Kearney focused on fraud and abuse prevention — translated into my public, NDA-safe ai-platform-trust-lab benchmark using published EBA/ECB data.",
+    title: "ai-platform-trust-lab: self-serve AI platform fraud & trust engine",
+    kind: "Open-source benchmark · Leak-free 60/20/20 ML · CI launch gate",
+    years: "2026",
+    summary: "Hybrid rules + HistGradientBoosting decisioning across free-tier farming, API key resale & card testing: 5-action policy matrix, +61.2% net value uplift over rules (€17,867 vs €11,083 on EBA/ECB-calibrated testbed), and 2.15% legit dev friction.",
     href: "https://github.com/fraz7900/ai-platform-trust-lab",
-    cta: "View public trust lab",
+    cta: "Inspect repo & scorecard",
   },
   {
     title: "Closing EHR interoperability gaps across 50+ health systems",

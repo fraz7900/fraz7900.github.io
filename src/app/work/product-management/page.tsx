@@ -29,6 +29,15 @@ function Block({ id, index, title, children }: { id: string; index: string; titl
 
 const VISUAL_CASES = [
   {
+    title: "PNC Bank (A.T. Kearney): US Banking Fraud & Abuse AI PM Capstone (Aug–Dec 2026)",
+    image: "/images/pnc-kearney-us-fraud-architecture.jpg",
+    alt: "Five-stage US banking fraud and abuse AI Product Management architecture showing US fraud vectors (check, ACH R10/R29, wire/BEC, card CNP), multi-rail signals, hybrid AI decisioning under Fed SR 11-7, tiered action policy with FFIEC MFA and SAR triage, and US compliance KPIs (Nacha, Reg E, Reg Z).",
+    problem: "US fraud losses reached $15.9B in 2025 (FTC Consumer Sentinel) and 76% of organizations faced attempted or actual payments fraud (AFP: 58% check, 30% ACH debit, 25% wire/BEC). At national US retail-bank scale (PNC FY25 SEC filing: $573.6B total assets, ~2,400 branches), overly strict blocks alienate legitimate customers while misses breach statutory and network caps.",
+    solution: "Product strategy (NDA-safe summary, Tepper School of Business capstone with A.T. Kearney): layered defense-in-depth combining a deterministic policy rules floor, calibrated ML risk scoring with Fed SR 11-7 validation & drift monitoring, and 5-tier action routing (ALLOW → FFIEC Step-Up MFA → Hold/Verify → HITL Manual Review → Block & FinCEN SAR Triage).",
+    skills: "US banking fraud strategy · Reg E (12 CFR §1005) & Reg Z · Nacha R10/R29 rules · Fed SR 11-7 MRM · FFIEC MFA · BSA/FinCEN SAR · HITL appeals",
+    result: "Success criteria & launch gates (US standards): Nacha R10/R29 unauthorized return rate <0.5% (rolling 60d) · Reg E 10-business-day provisional credit SLA · Reg Z $50 liability cap · Controlled false-positive decline rate · Net USD loss prevented minus customer churn (NDA-safe public architecture; no confidential client data).",
+  },
+  {
     title: "ai-platform-trust-lab: Self-Serve AI Fraud & Trust Decisioning Lab (2026)",
     image: "/images/ai-platform-trust-architecture.jpg",
     alt: "Five-stage fraud and trust decisioning architecture showing 4 attack vectors, signal layer, hybrid scoring engine, 5-action policy matrix, and human-in-the-loop appeals with GDPR salted-hash logging.",
@@ -122,9 +131,10 @@ export default function ProductManagementPage() {
 
       <Block id="visual-architecture" index="01" title="Visual case studies: problem → architecture → outcome">
         <p className="mb-6 max-w-2xl leading-relaxed text-muted">
-          Three high-resolution snapshots covering my Fraud &amp; Trust, payments reconciliation, and AI data-pipeline
-          work — each showing the exact problem, how the system was designed, the product skills applied, and the
-          verified outcome. Click any diagram or chart to view full size.
+          Four high-resolution snapshots covering US banking fraud &amp; abuse (Tepper × A.T. Kearney capstone for
+          PNC Bank), self-serve AI platform trust, national payments reconciliation, and AI data pipelines — each
+          showing the problem, product strategy, regulatory standards, and success criteria. Click any diagram or chart
+          to view full size.
         </p>
         <div className="flex flex-col gap-8">
           {VISUAL_CASES.map((item) => (
