@@ -268,10 +268,10 @@ export const PRODUCT_WORK: readonly ProductWork[] = [
     cta: "See diagram & goals",
   },
   {
-    title: "ai-platform-trust-lab: Stopping Abuse on Self Serve AI APIs",
-    kind: "Open source project · Live charts & tests",
+    title: "CMU SEI AI Trust Lab: Calibrated Trust & Stopping API Abuse",
+    kind: "Open source project · US FTC 2025 context · USD scorecard",
     years: "2026",
-    summary: "Public 20,000 event test combining safety rules and machine learning to stop credit farming, key resale, and stolen cards, saving 61.2% more than rules alone while slowing fewer real developers.",
+    summary: "Incremental AI product strategy grounded in CMU SEI AI Trust Lab principles: baseline rules, ML risk score, separate test split, calibration check (Brier score), and human review. Saved $19,721 net (+61.3% over rules alone) while slowing fewer real developers.",
     href: "https://github.com/fraz7900/ai-platform-trust-lab",
     cta: "See code & charts",
   },
