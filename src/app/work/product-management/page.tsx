@@ -43,14 +43,14 @@ const VISUAL_CASES = [
     alt: "Five step diagram showing attack types, user signals, combined rules and ML scoring, five action levels, and human appeals.",
     charts: [
       {
-        src: "/images/mistral-pr-friction.png",
+        src: "/images/ai-platform-trust-pr-friction.png",
         alt: "Chart comparing fraud caught, accuracy of flags, and good developers slowed down at each risk cutoff.",
         caption: "Fraud caught vs. good developers slowed down (best cutoff: 0.34)",
       },
       {
-        src: "/images/mistral-net-eur-curve.png",
+        src: "/images/ai-platform-trust-net-eur-curve.png",
         alt: "Chart showing net money saved after subtracting lost value from good developers who drop off.",
-        caption: "Net savings after friction cost (peak: €17,867 on 4,000 test events)",
+        caption: "Net savings after friction cost (peak: €17,867 on EU benchmark test)",
       },
     ],
     problem: "Self serve AI platforms lose money when attackers farm free credits, resell stolen API keys, or test stolen cards. Strict blocks lock out real developers using VPNs, cloud tools, or shared university networks.",
