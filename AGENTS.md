@@ -1,3 +1,6 @@
+## CRITICAL: Shared Project Rules
+Read `PROJECT.md` in this directory first and strictly obey all rules and constraints before executing any command.
+
 # Agent Instructions
 
 This project uses **bd** (beads) for issue tracking. Run `bd prime` for full workflow context.

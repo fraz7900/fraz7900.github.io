@@ -29,6 +29,29 @@ function Block({ id, index, title, children }: { id: string; index: string; titl
 
 const VISUAL_CASES = [
   {
+    title: "mistral-fraud-trust-lab: Self-Serve AI Fraud & Trust Decisioning Lab (2026)",
+    image: "/images/mistral-fraud-trust-architecture.jpg",
+    alt: "Five-stage fraud and trust decisioning architecture showing 4 attack vectors, signal layer, hybrid scoring engine, 5-action policy matrix, and human-in-the-loop appeals with GDPR masking.",
+    charts: [
+      {
+        src: "/images/mistral-pr-friction.png",
+        alt: "Precision, recall, and legitimate developer false-positive friction curve across decision thresholds.",
+        caption: "Precision, Recall & Developer Friction (val-selected @ 0.34)",
+      },
+      {
+        src: "/images/mistral-net-eur-curve.png",
+        alt: "Net EUR saved curve showing fraud loss prevented minus legitimate developer LTV lost across thresholds.",
+        caption: "Net EUR Saved Curve (peak €17,867 on 4,000 held-out test events)",
+      },
+    ],
+    problem: "Self-serve AI APIs face GPU-credit farming, API key resale relays, and non-EEA card testing (17× higher cross-border risk per EBA/ECB 2025) — yet aggressive blocking locks out legitimate developers on VPNs, CI/CD, and shared university NAT IPs.",
+    solution: "Built a leak-free 60/20/20 Python ML benchmark (20,000 overlapping events) pairing a deterministic rules floor with HistGradientBoosting, a 5-action PSD2/SCA policy matrix (ALLOW / RATE_LIMIT / STEP_UP / MANUAL_REVIEW / BLOCK), and EUR value threshold tuning on validation.",
+    skills: "Fraud & Trust decisioning · PSD2/SCA & GDPR policy · Asymmetric EUR unit economics · Hard-negative eval design · CI launch gates",
+    result: "Hybrid @ 0.34: €17,867 net EUR saved (+61.2% vs €11,083 rules baseline) · Recall 40.8% → 73.8% · Legit dev FP rate cut 3.53% → 2.15% · All 5 policy tiers exercised (3/3 pytest gates pass).",
+    href: "https://github.com/fraz7900/mistral-fraud-trust-lab",
+    cta: "Inspect public repo & eval gates",
+  },
+  {
     title: "euro-scribe-triage: Multilingual GP Scribe & Safety Eval Harness (2026)",
     image: "/images/euro-scribe-triage-explainer.jpg",
     alt: "Five-step architecture diagram for euro-scribe-triage showing problem, GDPR redaction, AI drafting with SNOMED tags, 60-case safety eval gate, and human-in-the-loop sign-off.",
@@ -110,8 +133,8 @@ export default function ProductManagementPage() {
 
       <Block id="visual-architecture" index="01" title="Visual case studies: problem → architecture → outcome">
         <p className="mb-6 max-w-2xl leading-relaxed text-muted">
-          Three high-resolution snapshots covering my most recent work — each showing the exact problem, how the system
-          was designed, the product skills applied, and the verified outcome. Click any diagram to view full size.
+          Four high-resolution snapshots covering my most recent work — each showing the exact problem, how the system
+          was designed, the product skills applied, and the verified outcome. Click any diagram or chart to view full size.
         </p>
         <div className="flex flex-col gap-8">
           {VISUAL_CASES.map((item) => (
@@ -120,6 +143,23 @@ export default function ProductManagementPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={item.image} alt={item.alt} className="h-auto w-full object-cover" loading="lazy" />
               </a>
+              {"charts" in item && item.charts && (
+                <div className="grid grid-cols-1 gap-3 border-t border-line-strong bg-slate-50/70 p-3 sm:grid-cols-2 sm:p-4">
+                  {item.charts.map((chart) => (
+                    <a
+                      key={chart.src}
+                      href={chart.src}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="overflow-hidden rounded-xl border border-line-strong bg-white transition-transform hover:scale-[1.01]"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={chart.src} alt={chart.alt} className="h-auto w-full object-cover" loading="lazy" />
+                      <p className="px-3 py-2 font-mono text-[11px] text-slate-600">{chart.caption}</p>
+                    </a>
+                  ))}
+                </div>
+              )}
               <div className="flex flex-col gap-4 p-5 sm:p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-display text-xl font-semibold text-ink">{item.title}</h3>
