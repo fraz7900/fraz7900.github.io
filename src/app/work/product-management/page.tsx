@@ -52,17 +52,6 @@ const VISUAL_CASES = [
     cta: "Inspect public repo & eval gates",
   },
   {
-    title: "euro-scribe-triage: Multilingual GP Scribe & Safety Eval Harness (2026)",
-    image: "/images/euro-scribe-triage-explainer.jpg",
-    alt: "Five-step architecture diagram for euro-scribe-triage showing problem, GDPR redaction, AI drafting with SNOMED tags, 60-case safety eval gate, and human-in-the-loop sign-off.",
-    problem: "UK/EU GPs spend ~40% of 10-minute visits typing notes and referral letters across multilingual patients (EN/DE/FR), worsening burnout and waiting lists.",
-    solution: "Built a hybrid rules + LLM workflow: deterministic GDPR pseudonymizer → red-flag & prompt-injection safety floor → structured draft + SNOMED CT tags → mandatory clinician sign-off.",
-    skills: "UK MHRA / EU MDR boundary · GDPR Art. 9 · NHS DCB0129 hazard log · Golden eval design · GitHub Actions CI gating",
-    result: "60/60 synthetic EN/DE/FR cases · 28/28 (100%) red-flag recall · 0/11 PII leaks · 6/6 injection blocking · Fixed 4/12 real negation false positives → 0/12.",
-    href: "https://github.com/fraz7900/euro-scribe-triage",
-    cta: "Inspect public repo & eval gates",
-  },
-  {
     title: "Raast P2M: Multi-Source Payment Reconciliation & Abuse Control (2023–2025)",
     image: "/images/raast-p2m-architecture.jpg",
     alt: "Four-stage architecture diagram for Raast P2M showing central bank ledger, 8 partner banks, daily reconciliation, Rs. 3.5B subsidy eligibility control, churn scoring, and verified outcomes.",
@@ -133,8 +122,9 @@ export default function ProductManagementPage() {
 
       <Block id="visual-architecture" index="01" title="Visual case studies: problem → architecture → outcome">
         <p className="mb-6 max-w-2xl leading-relaxed text-muted">
-          Four high-resolution snapshots covering my most recent work — each showing the exact problem, how the system
-          was designed, the product skills applied, and the verified outcome. Click any diagram or chart to view full size.
+          Three high-resolution snapshots covering my Fraud &amp; Trust, payments reconciliation, and AI data-pipeline
+          work — each showing the exact problem, how the system was designed, the product skills applied, and the
+          verified outcome. Click any diagram or chart to view full size.
         </p>
         <div className="flex flex-col gap-8">
           {VISUAL_CASES.map((item) => (

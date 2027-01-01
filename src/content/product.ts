@@ -268,6 +268,14 @@ export const PRODUCT_WORK: readonly ProductWork[] = [
     cta: "Inspect repo & EUR scorecard",
   },
   {
+    title: "A.T. Kearney — Fraud & Abuse AI PM Capstone (Tepper School of Business)",
+    kind: "Capstone project · Tech consulting · United States",
+    years: "Aug–Dec 2026",
+    summary: "AI Product Management role in a US tech-consulting capstone with A.T. Kearney focused on fraud and abuse prevention — translated into my public, NDA-safe ai-platform-trust-lab benchmark using published EBA/ECB data.",
+    href: "https://github.com/fraz7900/ai-platform-trust-lab",
+    cta: "View public trust lab",
+  },
+  {
     title: "Closing EHR interoperability gaps across 50+ health systems",
     kind: "Case study · Healthcare SaaS · Persivia",
     years: "2019–2021",
@@ -282,14 +290,6 @@ export const PRODUCT_WORK: readonly ProductWork[] = [
     summary: "A five-step walkthrough with annotated product mockups: integration, data readiness, NLP evaluation, clinician review and launch metrics.",
     href: "/work/caretrak/",
     cta: "Read the full case study",
-  },
-  {
-    title: "euro-scribe-triage: multilingual GP scribe & triage safety harness",
-    kind: "Open-source prototype · 60 EN/DE/FR synthetic cases · CI eval gate",
-    years: "2026",
-    summary: "UK MHRA / EU MDR aligned hybrid rules + LLM workflow: GDPR pseudonymizer, 60-case EN/DE/FR golden set, 100% red-flag recall, 0 PII leaks, 100% prompt-injection blocking, and sample DCB0129 hazard log.",
-    href: "https://github.com/fraz7900/euro-scribe-triage",
-    cta: "Inspect repo & eval gates",
   },
   {
     title: "pensionfisc: audit-ready policy costing engine",
