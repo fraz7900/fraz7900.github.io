@@ -27,6 +27,38 @@ function Block({ id, index, title, children }: { id: string; index: string; titl
   );
 }
 
+const VISUAL_CASES = [
+  {
+    title: "euro-scribe-triage: Multilingual GP Scribe & Safety Eval Harness (2026)",
+    image: "/images/euro-scribe-triage-explainer.jpg",
+    alt: "Five-step architecture diagram for euro-scribe-triage showing problem, GDPR redaction, AI drafting with SNOMED tags, 60-case safety eval gate, and human-in-the-loop sign-off.",
+    problem: "UK/EU GPs spend ~40% of 10-minute visits typing notes and referral letters across multilingual patients (EN/DE/FR), worsening burnout and waiting lists.",
+    solution: "Built a hybrid rules + LLM workflow: deterministic GDPR pseudonymizer → red-flag & prompt-injection safety floor → structured draft + SNOMED CT tags → mandatory clinician sign-off.",
+    skills: "UK MHRA / EU MDR boundary · GDPR Art. 9 · NHS DCB0129 hazard log · Golden eval design · GitHub Actions CI gating",
+    result: "60/60 synthetic EN/DE/FR cases · 28/28 (100%) red-flag recall · 0/11 PII leaks · 6/6 injection blocking · Fixed 4/12 real negation false positives → 0/12.",
+    href: "https://github.com/fraz7900/euro-scribe-triage",
+    cta: "Inspect public repo & eval gates",
+  },
+  {
+    title: "Raast P2M: Multi-Source Payment Reconciliation & Abuse Control (2023–2025)",
+    image: "/images/raast-p2m-architecture.jpg",
+    alt: "Four-stage architecture diagram for Raast P2M showing central bank ledger, 8 partner banks, daily reconciliation, Rs. 3.5B subsidy eligibility control, churn scoring, and verified outcomes.",
+    problem: "Transaction records diverged across 8 partner banks on Pakistan's zero-fee QR rail (target: 2M merchants); large chains disproportionately claimed a Rs. 3.5B flat subsidy; activated merchants went dormant.",
+    solution: "Owned daily 3-source reconciliation and Snowflake diagnostic playbooks; wrote PRDs for tiered subsidy eligibility; built a Python/Snowflake merchant dropout risk score.",
+    skills: "Payment reconciliation · Risk/abuse policy PRDs · Churn scoring · Cross-functional sequencing · Incident playbooks",
+    result: "Incident triage 4 days → <18 hours · -19% 30-day dormancy (pilot) · Tiered eligibility rule adopted · Absorbed 6-week QR slip across 8 banks.",
+  },
+  {
+    title: "Xavor: Healthcare Policy PDF → Structured Intelligence Pipeline (2021–2023)",
+    image: "/images/xavor-nlp-pipeline.jpg",
+    alt: "Before-and-after architecture diagram for Xavor Healthcare Commercial Intelligence showing manual quarterly PDF entry replaced by a held-out-evaluated transformer NLP pipeline.",
+    problem: "Dense payer policy PDFs forced slow manual reimbursement updates every quarter, stalling hospital commercial scoring and requiring bespoke onboarding.",
+    solution: "Scoped a transformer NLP extraction pipeline validated with held-out precision/recall before production, paired with Snowflake multi-factor scoring and standardized schemas.",
+    skills: "NLP pipeline scoping · Held-out validation evals · Standardized schemas · Agile delivery across 2 regulatory cycles",
+    result: "Quarterly → monthly refresh · -30% manual processing time · -40% new hospital data-source onboarding · 3,000+ hospitals scored.",
+  },
+] as const;
+
 export default function ProductManagementPage() {
   return (
     <div className="page-container flex flex-col gap-20 py-14 sm:py-20">
@@ -76,7 +108,52 @@ export default function ProductManagementPage() {
         </dl>
       </header>
 
-      <Block id="healthcare-saas" index="01" title="Healthcare SaaS at Persivia">
+      <Block id="visual-architecture" index="01" title="Visual case studies: problem → architecture → outcome">
+        <p className="mb-6 max-w-2xl leading-relaxed text-muted">
+          Three high-resolution snapshots covering my most recent work — each showing the exact problem, how the system
+          was designed, the product skills applied, and the verified outcome. Click any diagram to view full size.
+        </p>
+        <div className="flex flex-col gap-8">
+          {VISUAL_CASES.map((item) => (
+            <article key={item.title} className="glass overflow-hidden rounded-2xl border border-line-strong">
+              <a href={item.image} target="_blank" rel="noreferrer" className="block bg-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.image} alt={item.alt} className="h-auto w-full object-cover" loading="lazy" />
+              </a>
+              <div className="flex flex-col gap-4 p-5 sm:p-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-display text-xl font-semibold text-ink">{item.title}</h3>
+                  {"href" in item && item.href && (
+                    <a href={item.href} target="_blank" rel="noreferrer" className="font-mono text-xs text-accent hover:underline">
+                      {item.cta} →
+                    </a>
+                  )}
+                </div>
+                <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
+                  <div>
+                    <dt className="font-mono text-xs uppercase tracking-wide text-accent">Problem</dt>
+                    <dd className="mt-1 leading-relaxed text-muted">{item.problem}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-xs uppercase tracking-wide text-accent">How I Solved It</dt>
+                    <dd className="mt-1 leading-relaxed text-muted">{item.solution}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-xs uppercase tracking-wide text-accent">Product Skills</dt>
+                    <dd className="mt-1 leading-relaxed text-ink/90">{item.skills}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-xs uppercase tracking-wide text-accent">Verified Outcome</dt>
+                    <dd className="mt-1 leading-relaxed text-ink/90">{item.result}</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Block>
+
+      <Block id="healthcare-saas" index="02" title="Healthcare SaaS at Persivia">
         <p className="mb-6 max-w-2xl leading-relaxed text-muted">
           From 2019 to 2021 I worked on CareTrak, Persivia’s population health and value-based care platform (followed by
           Xavor from 2021 to 2023 and Raast P2M at Pakistan’s Ministry of Finance from 2023 to 2025). Start with the case
@@ -85,7 +162,7 @@ export default function ProductManagementPage() {
         <EhrFeature />
       </Block>
 
-      <Block id="hiring-lens" index="02" title="What are you hiring for?">
+      <Block id="hiring-lens" index="03" title="What are you hiring for?">
         <p className="mb-6 max-w-2xl leading-relaxed text-muted">
           Pick the role you’re hiring for. Each item is tagged with where it comes from, so you can tell documented facts
           from my own reading of the work.
@@ -100,7 +177,7 @@ export default function ProductManagementPage() {
         </ul>
       </Block>
 
-      <Block id="product-thinking" index="03" title="How I approached CareTrak as a product">
+      <Block id="product-thinking" index="04" title="How I approached CareTrak as a product">
         <p className="mb-6 max-w-2xl leading-relaxed text-muted">
           The problem, the people, the constraints, the bets I made, how we measured them, and what happened. Step through
           it, or read the{" "}
@@ -112,7 +189,7 @@ export default function ProductManagementPage() {
         <ProductCanvas />
       </Block>
 
-      <Block id="product-work" index="04" title="Product work">
+      <Block id="product-work" index="05" title="Product work">
         <ol className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
           {PRODUCT_WORK.map((work) => (
             <li key={work.title} className="glass group relative flex flex-col gap-3 rounded-xl p-5 transition-colors hover:border-accent/60 sm:p-6">
@@ -133,7 +210,7 @@ export default function ProductManagementPage() {
         </ol>
       </Block>
 
-      <Block id="toolkit" index="05" title="Toolkit">
+      <Block id="toolkit" index="06" title="Toolkit">
         <ul className="flex flex-wrap gap-2">
           {PRODUCT_TOOLKIT.map((skill) => (
             <li key={skill} className="rounded-full border border-line-strong px-3 py-1.5 text-sm text-ink/90">
