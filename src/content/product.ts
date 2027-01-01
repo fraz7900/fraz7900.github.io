@@ -276,6 +276,14 @@ export const PRODUCT_WORK: readonly ProductWork[] = [
     cta: "Read the full case study",
   },
   {
+    title: "euro-scribe-triage: multilingual GP scribe & triage safety harness",
+    kind: "Open-source prototype · 60 EN/DE/FR synthetic cases · CI eval gate",
+    years: "2026",
+    summary: "UK MHRA / EU MDR aligned hybrid rules + LLM workflow: GDPR pseudonymizer, 60-case EN/DE/FR golden set, 100% red-flag recall, 0 PII leaks, 100% prompt-injection blocking, and sample DCB0129 hazard log.",
+    href: "https://github.com/fraz7900/euro-scribe-triage",
+    cta: "Inspect repo & eval gates",
+  },
+  {
     title: "pensionfisc: audit-ready policy costing engine",
     kind: "Live tool · Python · 159 automated tests",
     years: "2026",
