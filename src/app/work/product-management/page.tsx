@@ -29,18 +29,18 @@ function Block({ id, index, title, children }: { id: string; index: string; titl
 
 const VISUAL_CASES = [
   {
-    title: "US Banking Fraud & Abuse — PNC Bank Capstone via A.T. Kearney (Aug–Dec 2026)",
+    title: "US Banking Fraud & Abuse: PNC Bank Capstone via A.T. Kearney (Aug to Dec 2026)",
     image: "/images/pnc-kearney-us-fraud-architecture.jpg",
-    alt: "Five-step diagram showing common US bank fraud types, data signals, fraud scoring with checks, five action levels, and US banking rules.",
+    alt: "Five step diagram showing common US bank fraud types, data signals, fraud scoring with checks, five action levels, and US banking rules.",
     problem: "US fraud hit $15.9B in 2025 (FTC), and 76% of organizations faced payment fraud (AFP: checks, bank transfers, and wires). If a bank blocks too aggressively, good customers leave. If it misses fraud, losses and rule penalties climb.",
-    solution: "As AI PM on a US Tepper capstone with A.T. Kearney (NDA-safe public summary), I designed a step-by-step defense: basic safety rules first, then a risk score, then five matching actions — allow, ask for extra verification, pause to check, send to a human reviewer, or block.",
-    skills: "Fraud product strategy · Risk vs. customer friction trade-offs · US banking rules · Human review queues",
-    result: "Success goals under US rules: keep unauthorized bank-transfer returns under 0.5% (Nacha), issue provisional refunds within 10 business days (Reg E), cap card loss at $50 (Reg Z), and reduce wrong declines.",
+    solution: "As AI PM on a US Tepper capstone with A.T. Kearney (NDA safe public summary), I designed a step by step defense: basic safety rules first, then a risk score, then five matching actions: allow, ask for extra verification, pause to check, send to a human reviewer, or block.",
+    skills: "Fraud product strategy · Risk vs. customer friction trade offs · US banking rules · Human review queues",
+    result: "Success goals under US rules: keep unauthorized bank transfer returns under 0.5% (Nacha), issue provisional refunds within 10 business days (Reg E), cap card loss at $50 (Reg Z), and reduce wrong declines.",
   },
   {
-    title: "ai-platform-trust-lab: Stopping Abuse on Self-Serve AI APIs (2026)",
+    title: "ai-platform-trust-lab: Stopping Abuse on Self Serve AI APIs (2026)",
     image: "/images/ai-platform-trust-architecture.jpg",
-    alt: "Five-step diagram showing attack types, user signals, combined rules and ML scoring, five action levels, and human appeals.",
+    alt: "Five step diagram showing attack types, user signals, combined rules and ML scoring, five action levels, and human appeals.",
     charts: [
       {
         src: "/images/mistral-pr-friction.png",
@@ -53,28 +53,28 @@ const VISUAL_CASES = [
         caption: "Net savings after friction cost (peak: €17,867 on 4,000 test events)",
       },
     ],
-    problem: "Self-serve AI platforms lose money when attackers farm free credits, resell stolen API keys, or test stolen cards. But strict blocks lock out real developers using VPNs, cloud tools, or shared university networks.",
-    solution: "I built a public test of 20,000 events combining hard safety rules with a machine-learning risk score. It sorts every signup into five actions — from instant access to manual review or blocking — and picks the risk cutoff on separate validation data.",
+    problem: "Self serve AI platforms lose money when attackers farm free credits, resell stolen API keys, or test stolen cards. Strict blocks lock out real developers using VPNs, cloud tools, or shared university networks.",
+    solution: "I built a public test of 20,000 events combining hard safety rules with a machine learning risk score. It sorts every signup into five actions, from instant access to manual review or blocking, and picks the risk cutoff on separate validation data.",
     skills: "Abuse detection · Cost vs. friction modeling · Honest model testing · Automated quality checks",
     result: "Saved €17,867 net on 4,000 test events (+61.2% more than simple rules alone). Caught more abuse (40.8% → 73.8%) and slowed down fewer real developers (3.53% → 2.15%).",
     href: "https://github.com/fraz7900/ai-platform-trust-lab",
     cta: "See code & charts",
   },
   {
-    title: "Raast P2M: Reconciling National Payments & Catching Subsidy Abuse (2023–2025)",
+    title: "Raast P2M: Reconciling National Payments & Catching Subsidy Abuse (2023 to 2025)",
     image: "/images/raast-p2m-architecture.jpg",
     alt: "Diagram showing daily payment checks across the central bank and eight partner banks, subsidy rules, and faster issue fixing.",
-    problem: "On Pakistan's zero-fee QR payment network (targeting 2M merchants), payment records did not always match across 8 partner banks. Large retail chains claimed too much of a Rs. 3.5B subsidy meant for small shops, and new merchants quickly stopped using the system.",
+    problem: "On Pakistan's zero fee QR payment network (targeting 2M merchants), payment records did not always match across 8 partner banks. Large retail chains claimed too much of a Rs. 3.5B subsidy meant for small shops, and new merchants quickly stopped using the system.",
     solution: "I ran daily checks comparing the central bank ledger, bank files, and internal records. I spotted the subsidy misuse and wrote rules to limit it. I also built a simple risk score to flag merchants likely to drop off.",
-    skills: "Payment checks · Abuse-prevention rules · Churn risk scoring · Incident playbooks",
-    result: "Cut issue-fixing time from 4 days to under 18 hours. Lowered 30-day merchant drop-off by 19% in a pilot. Adopted fairer subsidy rules.",
+    skills: "Payment checks · Abuse prevention rules · Churn risk scoring · Incident playbooks",
+    result: "Cut issue fixing time from 4 days to under 18 hours. Lowered 30 day merchant drop off by 19% in a pilot. Adopted fairer subsidy rules.",
   },
   {
-    title: "Xavor: Turning Complex Policy PDFs Into Usable Data (2021–2023)",
+    title: "Xavor: Turning Complex Policy PDFs Into Usable Data (2021 to 2023)",
     image: "/images/xavor-nlp-pipeline.jpg",
-    alt: "Before-and-after diagram showing manual quarterly PDF entry replaced by an automated, accuracy-checked text extraction pipeline.",
-    problem: "Long health-plan policy PDFs had to be read and entered by hand every quarter. That slowed down updates for 3,000+ hospitals and delayed new hospital onboarding.",
-    solution: "I led a text-extraction AI pipeline that pulled key payment rules out of PDFs automatically. Before launch, we tested its accuracy on a separate set of documents and standardized how new hospital data came in.",
+    alt: "Before and after diagram showing manual quarterly PDF entry replaced by an automated, accuracy checked text extraction pipeline.",
+    problem: "Long health plan policy PDFs had to be read and entered by hand every quarter. That slowed down updates for 3,000+ hospitals and delayed new hospital onboarding.",
+    solution: "I led a text extraction AI pipeline that pulled key payment rules out of PDFs automatically. Before launch, we tested its accuracy on a separate set of documents and standardized how new hospital data came in.",
     skills: "AI workflow scoping · Accuracy testing · Simpler data onboarding",
     result: "Updates went from quarterly to monthly. Manual work fell 30%. Adding a new hospital data source took 40% less time.",
   },
@@ -131,10 +131,9 @@ export default function ProductManagementPage() {
 
       <Block id="visual-architecture" index="01" title="Visual case studies: problem → architecture → outcome">
         <p className="mb-6 max-w-2xl leading-relaxed text-muted">
-          Four high-resolution snapshots covering US banking fraud &amp; abuse (Tepper × A.T. Kearney capstone for
-          PNC Bank), self-serve AI platform trust, national payments reconciliation, and AI data pipelines — each
-          showing the problem, product strategy, regulatory standards, and success criteria. Click any diagram or chart
-          to view full size.
+          Four visual case studies covering US banking fraud and abuse (Tepper and A.T. Kearney capstone for
+          PNC Bank), self serve AI platform trust, national payments reconciliation, and AI data pipelines. Each card
+          explains the problem, product strategy, and results in plain language. Click any image to view full size.
         </p>
         <div className="flex flex-col gap-8">
           {VISUAL_CASES.map((item) => (
@@ -269,9 +268,8 @@ export default function ProductManagementPage() {
           Hiring for product?
         </h2>
         <p className="max-w-2xl leading-relaxed text-muted">
-          I’m finishing the MSPPM–Data Analytics (AI Management concentration) at Carnegie Mellon as a Fulbright Scholar
-          (May 2027). Available remotely on PKT (UTC+5) — 6–7h overlap with CET/CEST, 5–6h with London, and 8h with
-          UAE/KSA — and open to EU/GCC relocation.
+          I am completing the MSPPM in Data Analytics (AI Management concentration) at Carnegie Mellon University as a
+          Fulbright Scholar (May 2027), and I am open to global product management opportunities.
         </p>
         <div className="flex flex-wrap gap-3">
           {EMAIL && (

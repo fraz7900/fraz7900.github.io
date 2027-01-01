@@ -27,15 +27,15 @@ export interface Evidence {
 export const PRODUCT_INTRO = {
   title: "Product management portfolio",
   positioning:
-    "I build AI and data products for high-stakes areas like banking, payments, and healthcare. My job is turning messy, regulated problems into clear systems that catch errors, prevent abuse, and stay easy for real people to use. Remote-ready on PKT (UTC+5) with 5–8 hours of daily overlap across the UK, Europe, and the Gulf.",
-  roles: ["AI Product Manager", "Product Manager", "Fraud & Trust", "PKT (UTC+5) · EU/UK/GCC Overlap"],
+    "I am an AI and data product manager with six years of experience building regulated products across healthcare, national digital payments, and banking fraud consulting. Traditional software depends on fixed rules that break when language is messy, attackers adapt, or risk shifts from user to user. I use AI product strategy to close that gap by pairing risk scores and language models with clear accuracy checks and human review, so organizations prevent abuse and catch errors without slowing down legitimate customers.",
+  roles: ["AI Product Manager", "Product Manager", "Fraud & Trust", "Data & Strategy"],
 } as const;
 
 export const PRODUCT_FACTS = [
-  { value: "6 yrs", label: "regulated fintech & healthcare SaaS products (2019–2025)" },
-  { value: "50+", label: "healthcare facilities launched on CareTrak (Persivia, 2019–2021)" },
-  { value: "3,000+", label: "hospitals scored at Xavor (NLP refresh quarterly → monthly)" },
-  { value: "4d → <18h", label: "Raast P2M incident triage time (MoF, 2023–2025)" },
+  { value: "6 yrs", label: "regulated fintech & healthcare SaaS products (2019 to 2025)" },
+  { value: "50+", label: "healthcare facilities launched on CareTrak (Persivia, 2019 to 2021)" },
+  { value: "3,000+", label: "hospitals scored at Xavor (NLP refresh quarterly to monthly)" },
+  { value: "4d → <18h", label: "Raast P2M incident triage time (MoF, 2023 to 2025)" },
 ] as const;
 
 // ---------- Hiring lenses: what each kind of employer is looking for, and the evidence ----------
@@ -72,7 +72,7 @@ export const HIRING_LENSES: readonly HiringLens[] = [
       },
       {
         claim: "Ran daily reconciliation on a national instant-payments rail",
-        detail: "At Pakistan’s Ministry of Finance (Raast P2M, 2023–2025), reconciled ledger, bank settlement, and tracking data daily, built a merchant dropout risk score (-19% 30-day dormancy), and cut incident triage from 4 days to under 18 hours.",
+        detail: "At Pakistan’s Ministry of Finance (Raast P2M, 2023 to 2025), reconciled ledger, bank settlement, and tracking data daily, built a merchant dropout risk score (19% lower 30 day dormancy), and cut incident triage from 4 days to under 18 hours.",
         source: "CV",
       },
       {
@@ -122,12 +122,12 @@ export const HIRING_LENSES: readonly HiringLens[] = [
       },
       {
         claim: "Prototyped transformer-based NLP policy extraction",
-        detail: "At Xavor (2021–2023), built a transformer pipeline extracting reimbursement rules from payer policy PDFs, validated precision/recall on a held-out set, shifted refreshes from quarterly to monthly, and cut manual processing by 30%.",
+        detail: "At Xavor (2021 to 2023), built a transformer pipeline extracting reimbursement rules from payer policy PDFs, validated precision/recall on a held out set, shifted refreshes from quarterly to monthly, and cut manual processing by 30%.",
         source: "CV",
       },
       {
         claim: "Current LLM & agentic workflow work",
-        detail: "CareTrak (2019–2021) was classical clinical NLP and Xavor (2021–2023) was transformer extraction — not LLMs. My 2026 LLM and evals work is through CMU (Application of NLX & LLMs, Operationalizing AI, Making Products Count) and live builder tools on this site.",
+        detail: "CareTrak (2019 to 2021) was classical clinical NLP and Xavor (2021 to 2023) was transformer extraction, not LLMs. My 2026 LLM and evals work is through CMU (Application of NLX & LLMs, Operationalizing AI, Making Products Count) and live builder tools on this site.",
         source: "Coursework",
       },
     ],
@@ -260,42 +260,42 @@ export interface ProductWork {
 
 export const PRODUCT_WORK: readonly ProductWork[] = [
   {
-    title: "US Banking Fraud & Abuse — PNC Bank Capstone (A.T. Kearney)",
+    title: "US Banking Fraud & Abuse: PNC Bank Capstone (A.T. Kearney)",
     kind: "Tepper School of Business Capstone · United States",
-    years: "Aug–Dec 2026",
-    summary: "AI PM strategy for stopping check, bank-transfer, wire, and card fraud without blocking good customers. Built around US rules (Nacha, Reg E, Reg Z, and federal model checks).",
+    years: "Aug to Dec 2026",
+    summary: "AI PM strategy for stopping check, bank transfer, wire, and card fraud without blocking good customers. Built around US rules (Nacha, Reg E, Reg Z, and federal model checks).",
     href: "/work/product-management/#visual-architecture",
     cta: "See diagram & goals",
   },
   {
-    title: "ai-platform-trust-lab: Stopping Abuse on Self-Serve AI APIs",
-    kind: "Open-source project · Live charts & tests",
+    title: "ai-platform-trust-lab: Stopping Abuse on Self Serve AI APIs",
+    kind: "Open source project · Live charts & tests",
     years: "2026",
-    summary: "Public 20,000-event test combining safety rules and machine learning to stop credit farming, key resale, and stolen cards — saving 61.2% more than rules alone while slowing fewer real developers.",
+    summary: "Public 20,000 event test combining safety rules and machine learning to stop credit farming, key resale, and stolen cards, saving 61.2% more than rules alone while slowing fewer real developers.",
     href: "https://github.com/fraz7900/ai-platform-trust-lab",
     cta: "See code & charts",
   },
   {
     title: "Closing EHR interoperability gaps across 50+ health systems",
     kind: "Case study · Healthcare SaaS · Persivia",
-    years: "2019–2021",
-    summary: "The integration work behind CareTrak: the team I led, the API-first architecture, and a reported 30% cut in implementation time.",
+    years: "2019 to 2021",
+    summary: "The integration work behind CareTrak: the team I led, the API first architecture, and a reported 30% cut in implementation time.",
     href: "/work/product-management/ehr-interoperability/",
     cta: "Read the case",
   },
   {
     title: "CareTrak: clinical AI from integration to production",
     kind: "Case study · Healthcare SaaS · Persivia",
-    years: "2019–2021",
-    summary: "A five-step walkthrough with annotated product mockups: integration, data readiness, NLP evaluation, clinician review and launch metrics.",
+    years: "2019 to 2021",
+    summary: "A five step walkthrough with annotated product mockups: integration, data readiness, NLP evaluation, clinician review and launch metrics.",
     href: "/work/caretrak/",
     cta: "Read the full case study",
   },
   {
-    title: "pensionfisc: audit-ready policy costing engine",
+    title: "pensionfisc: audit ready policy costing engine",
     kind: "Live tool · Python · 159 automated tests",
     years: "2026",
-    summary: "Built strictly from public sources with row-level legal citations, immutable audit logging, and 159 passing tests — demonstrating verifiable, citation-grounded systems.",
+    summary: "Built strictly from public sources with row level legal citations, immutable audit logging, and 159 passing tests to demonstrate verifiable, citation grounded systems.",
     href: "/tools/pensionfisc/",
     cta: "Open the live tool",
   },
